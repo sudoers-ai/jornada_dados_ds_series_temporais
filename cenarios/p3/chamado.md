@@ -1,6 +1,6 @@
 # A média do erro esconde o dia em que erramos mais
 
-**De:** Marina, da Logística
+**De:** Paulo, da Logística
 
 > O relatório mostra um erro médio só para a semana toda. Mas na prática tem
 > dia que a previsão erra muito mais que os outros - desconfio de um dia

@@ -34,27 +34,27 @@ dia](cenarios/README.md) e os [desafios](desafios/desafios.md).
 Siga antes o [guia do Windows com WSL2](docs/windows.md). No Linux e no Mac,
 é só ter Docker e `make`.
 
-## 1. Confira o terreno
+## Instalar
 
-```bash
-make verificar
-```
+Você vai precisar do Docker aberto. Só isso. Reserve cerca de **3 GB de RAM**
+para o Docker e **2,5 GB de disco** para as ferramentas.
 
-Confere o Docker, a porta e a memória. Dá problema de porta ocupada? O arquivo
-`.env` diz como trocar.
+1. `make instalar` — baixa as ferramentas prontas da Jornada (só na primeira
+   vez; depois fica guardado no seu computador).
+2. `make subir` — liga tudo e deixa o ambiente pronto com os dados da Liga.
 
-## 2. Suba o ambiente
+Pronto. Comece pela primeira pasta da trilha.
 
-```bash
-make subir
-```
+Dica: se um dia aparecer "há versão nova", é porque a Jornada melhorou as
+ferramentas. Enquanto você estiver no meio de um desafio, nada muda. Quando
+quiser atualizar, feche os desafios abertos e rode `make atualizar`.
 
-Na primeira vez, baixa a imagem, sobe o JupyterLab e **gera a série** (um
-arquivo `dados/serie_peso.csv`, determinista: os mesmos números em qualquer
-máquina). Ao terminar, abra o endereço que aparece (por padrão
-**http://localhost:9440**).
+Antes de instalar, se quiser, `make verificar` confere o Docker, a porta e a
+memória — se a porta estiver ocupada, o arquivo `.env` diz como trocar. Ao
+subir, o JupyterLab abre em **http://localhost:9440** (ou a porta do `.env`) e a
+série da Liga chega em `dados/serie_peso.csv`, a mesma foto em qualquer máquina.
 
-## 3. Faça o passo a passo
+## Faça o passo a passo
 
 Para cada etapa: abra o notebook, rode as células **lendo o texto antes**, e no
 fim rode a conferência. O notebook grava a sua entrega em `resultados/`, e a
@@ -71,7 +71,7 @@ prova compara com o número certo.
 Toda etapa tem uma seção **Sua vez**, com perguntas que a conferência não
 corrige: a resposta é sua, para gravar e levar à aula.
 
-## 4. Os chamados do dia a dia
+## Os chamados do dia a dia
 
 Terminou a trilha? Alguém da Liga traz um problema de verdade, sem dizer a
 causa. Veja [cenarios/README.md](cenarios/README.md).
@@ -83,18 +83,51 @@ make conferir c=j1     # roda o seu script e confere
 make dica c=j1         # travou? uma dica por vez (são 3)
 ```
 
-## 📺 Recursos complementares
+<!-- videos:inicio apoio -->
+## 🎬 Cortes de apoio
 
-O [Curso de Data Science do canal @TalkSudoers](https://www.youtube.com/playlist?list=PLG3GQy8QFLFg)
-é a base teórica. Cada roteiro de etapa indica os seus vídeos; a lista completa:
+Cortes rápidos sobre regressão, erro e vieses em modelos.
 
-**Séries Temporais**
-- [Modelagem supervisionada: regressão](https://www.youtube.com/watch?v=eKaOJot51bM&list=PLG3GQy8QFLFg)
-- [Avaliação de modelos (o erro)](https://www.youtube.com/watch?v=nLCIvI3KPtw&list=PLG3GQy8QFLFg)
-- [Validação cruzada](https://www.youtube.com/watch?v=5AKkCUHwn64&list=PLG3GQy8QFLFg)
-- [O que é overfitting (e o vazamento)](https://www.youtube.com/watch?v=Pixx1TFsshg&list=PLG3GQy8QFLFg)
-- [O que são modelos ensemble (bagging e boosting)](https://www.youtube.com/watch?v=jPF8I0gDteY&list=PLG3GQy8QFLFg)
-- [Feature engineering](https://www.youtube.com/watch?v=vG9AvjKCO5w&list=PLG3GQy8QFLFg)
+**Regressão linear**
+
+- [Regressão Linear: o modelo mais simples de todos](https://www.youtube.com/shorts/Xr8maR6dN74)
+- [Regressão Linear: e se os dados não forem lineares?](https://www.youtube.com/shorts/NIags87SazU)
+- [Ajuste do Modelo Linear: RMSE e R²](https://www.youtube.com/shorts/iffnypx46Lo)
+- [Regressão na prática: consumo de energia (código)](https://www.youtube.com/shorts/3nsip2lLkR4)
+- [Quando a Regressão Linear NÃO funciona](https://www.youtube.com/shorts/ROlHHzoNxzU)
+- [Mínimos Quadrados: a reta que minimiza o erro](https://www.youtube.com/shorts/v5_YwGYgZyw)
+- [Regressão Linear: 3 Limitações que Quebram o seu Modelo](https://www.youtube.com/shorts/ED_7JidBIZg)
+- [Regressão Linear na prática: prevendo custos médicos](https://www.youtube.com/shorts/AcSMmpcDZQA)
+- [Mínimos Quadrados: como o Modelo Linear aprende](https://www.youtube.com/shorts/KgAh7O0o8WE)
+- [Regressão Linear no dia a dia: preço, vendas e consumo](https://www.youtube.com/shorts/yuvMQiV84wg)
+- [House Prices: entendendo a distribuição dos dados](https://www.youtube.com/shorts/rF3FS_5lBWg)
+
+**Vieses e bom senso em modelos**
+
+- [Como os Vieses Afetam Modelos Previsivos](https://www.youtube.com/shorts/KQkx6nQ5IAk)
+- [A Importância do Contexto nos Negócios e Modelos Simples](https://www.youtube.com/shorts/SzYp7v8MonU)
+<!-- videos:fim apoio -->
+
+<!-- videos:inicio aprofundar -->
+## Para aprofundar
+
+Aulas do [Curso do Data Science até o Machine Learning](https://www.youtube.com/playlist?list=PLG3GQy8QFLFg), a base teórica desta disciplina, que não ficaram em nenhuma etapa da trilha.
+
+**Machine Learning, do zero ao pipeline**
+
+- [Aula 10 - Um exemplo de como usar  Machine Learning](https://www.youtube.com/watch?v=60SCiVw-p8s)
+- [Aula 09 - O que é um pipeline de Machine Learning](https://www.youtube.com/watch?v=7H4eg46n2qo)
+- [Aula 11 - Introdução ao pipeline de Machine Learning](https://www.youtube.com/watch?v=h1tiPPxNIj4)
+- [Aula 19 - Pipeline de Machine Learning para Classificação (Titanic)](https://www.youtube.com/watch?v=UDI1iL6KMgQ)
+
+**Viés e variância**
+
+- [Aula 07 - Viês e Variância](https://www.youtube.com/watch?v=Wc5XE9vNK2o)
+
+**A era da previsão**
+
+- [Capítulo 07 — A Era da Previsão: Quando os Dados Aprenderam a Antecipar](https://medium.com/@aquino.vale/cap%C3%ADtulo-07-a-era-da-previs%C3%A3o-quando-os-dados-aprenderam-a-antecipar-419e235acc4f) — artigo
+<!-- videos:fim aprofundar -->
 
 ## 🆘 Ajuda
 

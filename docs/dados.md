@@ -1,29 +1,28 @@
-# 🧮 Como a série é gerada
+# 🧮 De onde vem a série
 
 > ⬅️ [README principal](../README.md)
 
-A série é **inventada, mas determinista**: a mesma semente dá exatamente os
-mesmos números em qualquer máquina. É por isso que a prova de cada etapa pode
-comparar o seu resultado com um número fixo.
+A série é a **foto imutável** do momento `v1-historico-2020` da Liga: o passado
+da loja, o **peso diário transportado** em quilos, de 01/01/2020 a 31/12/2024 —
+cerca de cinco anos, o suficiente para ter sazonalidade anual, e não só semanal.
 
-O gerador está em `gerador/serie_peso.py`. A série é o **peso diário
-transportado pela Liga**, em quilos, de 01/01/2020 a 31/12/2024 — cerca de
-cinco anos, o suficiente para ter sazonalidade anual, e não só semanal.
+Ela chega pronta, com os **mesmos bytes em qualquer máquina** — é por isso que a
+prova de cada etapa pode comparar o seu resultado com um número fixo. O serviço
+`liga-dados` entrega a série da Liga num volume só de leitura, e o
+`make carregar` a copia para `dados/serie_peso.csv`. O `make subir` já faz isso
+por você na primeira vez.
 
-Cada dia é o produto de:
+A série tem, de propósito, tudo o que uma série real tem:
 
 - um **nível com tendência** (a Liga cresce devagar);
 - a **sazonalidade semanal** (segunda vazia, sexta cheia, fim de semana fraco);
 - a **sazonalidade anual** (o meio do ano movimenta mais);
 - os **feriados** (quase não sai carga);
 - os **eventos da Liga** (datas fixas com pico de carga);
-- um **ruído** pequeno, da semente fixa.
+- um **ruído** pequeno.
 
-Para gerar à mão, dentro do container:
+Para recopiá-la do momento (ela é imutável, volta igual):
 
 ```bash
-python -m gerador.serie_peso dados/serie_peso.csv
+make carregar args=--limpar
 ```
-
-O `make carregar` faz isso por você. Como é determinista, apagar e gerar de
-novo (`make carregar args=--limpar`) devolve a mesma série.

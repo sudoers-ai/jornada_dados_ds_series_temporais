@@ -1,6 +1,6 @@
 # O erro é ótimo no teste e péssimo na prática
 
-**De:** Bianca, da Análise de Dados
+**De:** Bianca, de Dados & BI
 
 > Treinei um boosting para o peso e medi o erro separando 20% dos dias para
 > teste. No teste deu um erro baixinho, lindo. Mas quando uso para a semana que
@@ -18,3 +18,11 @@
 4. Confira: `make conferir c=p1`
 
 O erro honesto vai ser maior — e é esse que você leva para a reunião.
+
+<!-- videos:inicio -->
+## 💡 Dica de apoio (grátis)
+
+Esta dica é grátis: o material explica o conceito por trás do chamado, não a resposta.
+
+- [Aula 08 - O que é Overfitting?](https://www.youtube.com/watch?v=Pixx1TFsshg)
+<!-- videos:fim -->

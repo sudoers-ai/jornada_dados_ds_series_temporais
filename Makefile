@@ -20,9 +20,21 @@ $(shell [ -f .env ] || cp .env.example .env 2>/dev/null)
 -include .env
 export PORTA_JUPYTER
 
-.PHONY: ajuda verificar subir carregar status derruba limpar logs consertar diagnostico \
+# --- familia de imagens e momento dos dados (peca comum: nao editar liga.mk) ---
+# Esta disciplina nao tem banco: o momento (a serie historica da loja) e
+# entregue como ARQUIVO pelo servico liga-dados num volume so de leitura. Por
+# isso o "banco" da peca comum aponta para esse servico e esse volume.
+LIGA_SERVICO_BANCO := liga-dados
+LIGA_VOLUME_BANCO  := momento
+# o momento instalado = a pasta que o volume carrega (ex. v1-historico-2020)
+LIGA_CMD_MOMENTO    = $(NO_JUPYTER) sh -c 'ls -1 /momento 2>/dev/null | head -1'
+# confere que a serie montada bate byte a byte com o momento (sha256)
+LIGA_CMD_CONFERIR   = $(NO_JUPYTER) bash tests/conferir_momento.sh
+include liga.mk
+
+.PHONY: guarda-apagar ajuda verificar subir carregar status derruba limpar logs consertar diagnostico \
         jupyter conferir progresso gabarito recomecar notebooks testar-trilha testar-docs \
-        cenario dica cenarios testar-cenarios
+        cenario dica cenarios testar-cenarios testar-sem-solucao testar-com-solucao
 
 ajuda:  ## mostra esta ajuda
 	@echo ""
@@ -40,8 +52,8 @@ ajuda:  ## mostra esta ajuda
 verificar:   ## confere Docker, porta e memoria ANTES de subir
 	@bash scripts/verificar.sh
 
-subir:       ## sobe o JupyterLab e gera a serie na primeira vez
-	$(DC) up -d --build
+subir: .liga.lock liga-aviso ## sobe o JupyterLab e carrega a serie na primeira vez
+	$(DC) up -d
 	@echo "aguardando o container ficar pronto..."
 	@bash scripts/esperar.sh
 	@$(NO_JUPYTER) bash carga/carregar.sh
@@ -51,7 +63,7 @@ subir:       ## sobe o JupyterLab e gera a serie na primeira vez
 	@echo "  Voltando?     make status mostra onde voce parou"
 	@echo ""
 
-carregar:    ## gera a serie (args=--limpar refaz do zero)
+carregar:    ## traz a serie do momento para dados/ (args=--limpar recopia)
 	@bash scripts/esperar.sh
 	@$(NO_JUPYTER) bash carga/carregar.sh $(args)
 
@@ -116,12 +128,39 @@ dica:        ## a proxima dica de um chamado (make dica c=j1)
 cenarios:    ## os chamados do dia a dia: abertos, resolvidos e as dicas vistas
 	@$(PY) -m liga.cenarios listar
 
+# ---------------------------------------------------------------- manutencao e provas
 testar-trilha: ## (manutencao) roda os notebooks, em ordem, e confere
 	@$(PY) tests/testar_trilha.py $(args)
 
-testar-docs: ## (manutencao) confere links, comandos make e numeros dos roteiros
+testar-docs: ## (manutencao) confere links, comandos make, numeros dos roteiros e a familia
 	@python3 tests/conferir_docs.py
+	@python3 checar_familia.py .
+	@$(MAKE) --no-print-directory conferir-videos
 
 testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA testa tambem as solucoes
 	@bash scripts/esperar.sh
 	@$(PY) tests/testar_cenarios.py $(if $(s),--solucoes $(s))
+
+# Guarda: a prova publica apaga e refaz o seu trabalho (resultados/ e chamados/) para testar do zero.
+# So roda no CI (CI=true) ou com SIM=1; sem isso explica e sai sem apagar nada.
+guarda-apagar:
+	@if [ "$${CI:-}" = "true" ] || [ "$(SIM)" = "1" ]; then exit 0; fi; \
+	  echo "Esta prova apaga e refaz resultados/ e chamados/."; \
+	  echo "Nada foi apagado. Rode só numa cópia de teste, com SIM=1 (make testar-sem-solucao SIM=1)."; \
+	  exit 1
+
+testar-sem-solucao: guarda-apagar subir ## (prova publica) etapas e chamados reprovam sem solucao + docs
+	@bash scripts/esperar.sh
+	@$(PY) tests/testar_sem_solucao.py
+	@$(MAKE) --no-print-directory testar-cenarios
+	@$(MAKE) --no-print-directory testar-docs
+
+testar-com-solucao: subir ## (prova privada) aplica SOLUCOES=<pasta>: solucoes aprovam, erradas reprovam
+	@test -n "$(SOLUCOES)" || { echo "uso: make testar-com-solucao SOLUCOES=<pasta>"; exit 1; }
+	@test -d "$(SOLUCOES)" || { echo "A pasta de soluções não existe: $(SOLUCOES)"; exit 1; }
+	@bash scripts/esperar.sh
+	@rm -rf saida/solucoes && mkdir -p saida && cp -r "$(SOLUCOES)" saida/solucoes
+	@$(MAKE) --no-print-directory testar-trilha
+	@$(MAKE) --no-print-directory testar-cenarios s=saida/solucoes
+	@$(MAKE) --no-print-directory testar-docs
+	@rm -rf saida/solucoes

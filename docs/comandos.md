@@ -6,9 +6,12 @@ Todo `make` é um atalho para comandos `docker`. Você nunca precisa decorá-los
 
 | Comando | Por baixo | Para quê |
 |---|---|---|
+| `make instalar` | baixa as imagens da Liga (ou constrói da cópia local) | só na primeira vez |
 | `make verificar` | checa Docker, porta e memória | antes de subir |
-| `make subir` | `docker compose up -d --build` + gera a série | subir o ambiente |
-| `make carregar` | gera `dados/serie_peso.csv` | refazer a série (`args=--limpar`) |
+| `make subir` | `docker compose up -d` + carrega a série do momento | subir o ambiente |
+| `make carregar` | copia `dados/serie_peso.csv` do momento | recopiar a série (`args=--limpar`) |
+| `make conferir-momento` | confere que a série bate com o momento | checar os dados |
+| `make atualizar` | troca para a versão nova das ferramentas | quando avisar "há versão nova" |
 | `make status` | `docker compose ps` + o placar | onde eu parei |
 | `make conferir e=N` | roda a prova da etapa N | fiz certo |
 | `make conferir c=j1` | roda o seu script do chamado e confere | resolvi o chamado |
@@ -21,4 +24,5 @@ Todo `make` é um atalho para comandos `docker`. Você nunca precisa decorá-los
 | `make diagnostico` | junta logs e estado | pedir ajuda |
 
 Só para quem mantém o repositório: `make notebooks`, `make testar-trilha`,
-`make testar-cenarios` e `make testar-docs`.
+`make testar-cenarios`, `make testar-docs`, `make testar-sem-solucao` e
+`make testar-com-solucao`.

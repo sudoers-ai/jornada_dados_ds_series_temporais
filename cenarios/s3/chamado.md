@@ -1,6 +1,6 @@
 # Treinar com todo o histórico ou só com o mais recente?
 
-**De:** Paulo, da Operação
+**De:** Paulo, da Logística
 
 > Um colega disse que a Liga mudou nos últimos meses e que o modelo devia
 > treinar só com os dias recentes, não com os cinco anos todos. Faz sentido?
