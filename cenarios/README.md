@@ -20,20 +20,20 @@ saída em `resultados/chamado_<c>.json`) está em `liga/chamados_base.py`.
 
 ## Os 9 chamados
 
-Três por nível, três dicas cada. O **Júnior está pronto** (abre a disciplina);
-**Pleno e Sênior chegam na etapa B**, no mesmo formato.
+Três por nível, três dicas cada. O **Júnior** abre a disciplina; o **Pleno**
+pede diagnóstico; o **Sênior** pede decisão com trade-off e número.
 
 | | Nível | Título | Situação |
 |---|---|---|---|
 | j1 | 🟢 Júnior | A previsão da semana ignorou a sexta-feira | ✅ pronto |
 | j2 | 🟢 Júnior | O "peso de 7 dias atrás" saiu trocado | ✅ pronto |
 | j3 | 🟢 Júnior | A previsão fica ótima no teste e some na prática | ✅ pronto |
-| p1 | 🟡 Pleno | — | ⬜ etapa B |
-| p2 | 🟡 Pleno | — | ⬜ etapa B |
-| p3 | 🟡 Pleno | — | ⬜ etapa B |
-| s1 | 🔴 Sênior | — | ⬜ etapa B |
-| s2 | 🔴 Sênior | — | ⬜ etapa B |
-| s3 | 🔴 Sênior | — | ⬜ etapa B |
+| p1 | 🟡 Pleno | O erro é ótimo no teste e péssimo na prática | ✅ pronto |
+| p2 | 🟡 Pleno | O modelo ganhou do baseline, mas do baseline errado | ✅ pronto |
+| p3 | 🟡 Pleno | A média do erro esconde o dia em que erramos mais | ✅ pronto |
+| s1 | 🔴 Sênior | Quantos caminhões para a semana que vem? | ✅ pronto |
+| s2 | 🔴 Sênior | Vale a pena trocar o SARIMA pelo boosting? | ✅ pronto |
+| s3 | 🔴 Sênior | Treinar com todo o histórico ou só com o mais recente? | ✅ pronto |
 
 ## As regras
 
