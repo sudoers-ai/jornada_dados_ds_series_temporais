@@ -1,6 +1,6 @@
 # O modelo ganhou do baseline, mas do baseline errado
 
-**De:** Rui, da Gerência
+**De:** Teresa, diretora de Operações
 
 > O relatório diz que o modelo novo "bate o baseline com folga". Mas o baseline
 > que ele usou é o mais bobo de todos (repetir o último dia). O pessoal de

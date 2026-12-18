@@ -1,0 +1,5 @@
+# Versao da familia de imagens e do momento dos dados da Liga Sudoers.
+# FAMILIA: o ciclo das imagens (ghcr.io/sudoers-ai/liga-*:FAMILIA).
+# MOMENTO: a foto dos dados que esta disciplina usa (a serie historica da loja).
+FAMILIA=2027.1
+MOMENTO=v1-historico-2020

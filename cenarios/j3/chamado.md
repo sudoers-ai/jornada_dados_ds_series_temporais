@@ -1,6 +1,6 @@
 # A previsão fica ótima no teste e some na prática
 
-**De:** Marina, da Logística
+**De:** Paulo, da Logística
 
 > O painel diz que a previsão da média móvel erra pouquíssimo. Mas, quando
 > uso para a semana que ainda não aconteceu, o erro é bem maior. Parece bom

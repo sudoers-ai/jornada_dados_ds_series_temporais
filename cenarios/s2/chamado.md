@@ -1,6 +1,6 @@
 # Vale a pena trocar o SARIMA pelo boosting?
 
-**De:** Fernanda, da Tecnologia
+**De:** Mariana, da Plataforma de Dados
 
 > Alguém rodou o boosting e disse que ele erra menos que o SARIMA, e já quer
 > trocar tudo. Só que o SARIMA já nos dá a faixa de incerteza de graça (e dela

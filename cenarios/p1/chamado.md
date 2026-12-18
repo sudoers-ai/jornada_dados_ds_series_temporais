@@ -1,6 +1,6 @@
 # O erro é ótimo no teste e péssimo na prática
 
-**De:** Bianca, da Análise de Dados
+**De:** Bianca, de Dados & BI
 
 > Treinei um boosting para o peso e medi o erro separando 20% dos dias para
 > teste. No teste deu um erro baixinho, lindo. Mas quando uso para a semana que

@@ -1,6 +1,6 @@
 # Quantos caminhões para a semana que vem?
 
-**De:** Carlos, do Planejamento
+**De:** Bianca, de Dados & BI
 
 > Nas últimas semanas faltou caminhão em alguns dias e sobrou em outros. Não
 > quero mais faltar: preciso cobrir **pelo menos 85% dos dias** sem ficar sem

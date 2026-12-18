@@ -1,6 +1,6 @@
 # A previsão da semana ignorou a sexta-feira
 
-**De:** Marina, da Logística
+**De:** Paulo, da Logística
 
 > O relatório prevê o mesmo peso para todo dia da semana. Só que a nossa
 > segunda sai com o caminhão quase vazio e a sexta sai lotada — e o script

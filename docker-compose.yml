@@ -1,10 +1,14 @@
 # ==========================================================================
 # Liga Sudoers - Series Temporais
 #
-#   jupyter    JupyterLab com pandas, scikit-learn e statsmodels: onde voce
-#              trabalha. Nao precisa de banco: a serie e um arquivo (CSV),
-#              gerado na primeira vez, igual em qualquer maquina.
+#   liga-dados  entrega a serie historica da Liga (momento v1-historico-2020)
+#               num volume so de leitura. Roda uma vez, copia e sai.
+#   jupyter     JupyterLab com pandas, scikit-learn e statsmodels: onde voce
+#               trabalha. A serie e um arquivo (CSV), a mesma foto em qualquer
+#               maquina.
 #
+# As imagens vem da FAMILIA 2027.1 (ghcr.io/sudoers-ai/liga-jupyter), a mesma
+# de todas as disciplinas. As versoes ficam em liga.versao (FAMILIA e MOMENTO).
 # Repositorio AUTOCONTIDO: nao depende de nenhum outro repo no ar.
 # A porta so fica visivel na sua maquina (127.0.0.1).
 # ==========================================================================
@@ -12,15 +16,34 @@ name: jornada_dados_ds_series_temporais
 
 services:
 
+  # Entrega a serie do momento num volume nomeado. Roda uma vez, copia e sai;
+  # o jupyter monta esse volume so para leitura.
+  liga-dados:
+    image: ghcr.io/sudoers-ai/liga-dados:${MOMENTO}
+    container_name: jornada_dados_ds_series_temporais_dados
+    command: ["sh", "-c", "mkdir -p /saida/${MOMENTO} && cp -a /momento/${MOMENTO}/* /saida/${MOMENTO}/ && echo momento ${MOMENTO} entregue"]
+    environment:
+      MOMENTO: ${MOMENTO}
+    volumes:
+      - momento:/saida
+    networks: [serie_net]
+
   jupyter:
-    build: ./ferramentas
-    image: jornada_dados_ds_series_temporais/jupyter
+    image: ghcr.io/sudoers-ai/liga-jupyter:${FAMILIA}
     container_name: jornada_dados_ds_series_temporais_jupyter
+    depends_on:
+      liga-dados:
+        condition: service_completed_successfully
     # roda com o SEU usuario: os notebooks que voce salvar continuam seus
     user: "${UID:-1000}:${GID:-1000}"
     environment:
       TZ: America/Sao_Paulo
       PYTHONPATH: /app
+      LIGA_MOMENTO: ${MOMENTO}
+      HOME: /tmp
+      MPLCONFIGDIR: /tmp/matplotlib
+      # Uma thread so em cada biblioteca numerica: os modelos dao o MESMO
+      # numero em qualquer maquina, e a conferencia da trilha vale para todos.
       OMP_NUM_THREADS: "1"
       OPENBLAS_NUM_THREADS: "1"
       MKL_NUM_THREADS: "1"
@@ -30,13 +53,28 @@ services:
       - "127.0.0.1:${PORTA_JUPYTER:-9440}:8888"
     volumes:
       - ./:/app
+      - momento:/momento:ro
     working_dir: /app
+    command:
+      - jupyter
+      - lab
+      - --ip=0.0.0.0
+      - --port=8888
+      - --no-browser
+      - --IdentityProvider.token=
+      - --ServerApp.password=
+      - --ServerApp.root_dir=/app
+      - --LabApp.default_url=/lab/tree/notebooks
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS http://localhost:8888/api >/dev/null"]
       interval: 5s
       timeout: 5s
       retries: 60
     networks: [serie_net]
+
+volumes:
+  momento:
+    name: jornada_dados_ds_series_temporais_momento
 
 networks:
   serie_net:

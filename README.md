@@ -34,27 +34,27 @@ dia](cenarios/README.md) e os [desafios](desafios/desafios.md).
 Siga antes o [guia do Windows com WSL2](docs/windows.md). No Linux e no Mac,
 é só ter Docker e `make`.
 
-## 1. Confira o terreno
+## Instalar
 
-```bash
-make verificar
-```
+Você vai precisar do Docker aberto. Só isso. Reserve cerca de **3 GB de RAM**
+para o Docker e **2,5 GB de disco** para as ferramentas.
 
-Confere o Docker, a porta e a memória. Dá problema de porta ocupada? O arquivo
-`.env` diz como trocar.
+1. `make instalar` — baixa as ferramentas prontas da Jornada (só na primeira
+   vez; depois fica guardado no seu computador).
+2. `make subir` — liga tudo e deixa o ambiente pronto com os dados da Liga.
 
-## 2. Suba o ambiente
+Pronto. Comece pela primeira pasta da trilha.
 
-```bash
-make subir
-```
+Dica: se um dia aparecer "há versão nova", é porque a Jornada melhorou as
+ferramentas. Enquanto você estiver no meio de um desafio, nada muda. Quando
+quiser atualizar, feche os desafios abertos e rode `make atualizar`.
 
-Na primeira vez, baixa a imagem, sobe o JupyterLab e **gera a série** (um
-arquivo `dados/serie_peso.csv`, determinista: os mesmos números em qualquer
-máquina). Ao terminar, abra o endereço que aparece (por padrão
-**http://localhost:9440**).
+Antes de instalar, se quiser, `make verificar` confere o Docker, a porta e a
+memória — se a porta estiver ocupada, o arquivo `.env` diz como trocar. Ao
+subir, o JupyterLab abre em **http://localhost:9440** (ou a porta do `.env`) e a
+série da Liga chega em `dados/serie_peso.csv`, a mesma foto em qualquer máquina.
 
-## 3. Faça o passo a passo
+## Faça o passo a passo
 
 Para cada etapa: abra o notebook, rode as células **lendo o texto antes**, e no
 fim rode a conferência. O notebook grava a sua entrega em `resultados/`, e a
@@ -71,7 +71,7 @@ prova compara com o número certo.
 Toda etapa tem uma seção **Sua vez**, com perguntas que a conferência não
 corrige: a resposta é sua, para gravar e levar à aula.
 
-## 4. Os chamados do dia a dia
+## Os chamados do dia a dia
 
 Terminou a trilha? Alguém da Liga traz um problema de verdade, sem dizer a
 causa. Veja [cenarios/README.md](cenarios/README.md).
