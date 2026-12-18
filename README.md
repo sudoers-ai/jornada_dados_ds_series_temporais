@@ -123,6 +123,10 @@ Aulas do [Curso do Data Science até o Machine Learning](https://www.youtube.com
 **Viés e variância**
 
 - [Aula 07 - Viês e Variância](https://www.youtube.com/watch?v=Wc5XE9vNK2o)
+
+**A era da previsão**
+
+- [Capítulo 07 — A Era da Previsão: Quando os Dados Aprenderam a Antecipar](https://medium.com/@aquino.vale/cap%C3%ADtulo-07-a-era-da-previs%C3%A3o-quando-os-dados-aprenderam-a-antecipar-419e235acc4f) — artigo
 <!-- videos:fim aprofundar -->
 
 ## 🆘 Ajuda

@@ -67,3 +67,9 @@ notebook (ou no seu caderno) e levar para a aula:
 ---
 
 # ➡️ Continue em [os desafios](../../desafios/desafios.md)
+
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [A Era da Previsão  Como os Dados Moldam Nosso Futuro](https://www.youtube.com/shorts/33Y10tyw05I) — corte rápido
+<!-- videos:fim -->
