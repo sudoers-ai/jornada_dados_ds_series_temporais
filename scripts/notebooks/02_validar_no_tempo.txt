@@ -1,0 +1,38 @@
+=== md
+# Etapa 2 — Validar no tempo
+
+> Roteiro completo em `trilha/02_validar_no_tempo/README.md`
+
+Em série temporal, **sortear** treino e teste é trapaça: você treinaria com o
+futuro para prever o passado. A validação certa **avança no tempo**.
+=== code
+from liga import serie, fazer_cortes, entregar, conferir
+from liga.modelos import HORIZONTE
+
+s = serie()
+cortes = fazer_cortes(s)
+len(cortes), HORIZONTE
+=== md
+## 2.1 Cada corte, uma janela que cresce
+
+A janela de treino **cresce** a cada corte (expanding window). O teste são
+sempre os 7 dias seguintes ao fim do treino — nunca antes.
+=== code
+for c in cortes:
+    print("treino até %s  ->  prevê %s a %s" % (c["treino_fim"], c["teste_ini"], c["teste_fim"]))
+=== md
+## 2.2 Nenhum corte usa o futuro
+
+A prova: o início do teste é sempre **depois** do fim do treino.
+=== code
+usa_futuro = any(c["teste_ini"] <= c["treino_fim"] for c in cortes)
+print("algum corte usa o futuro?", usa_futuro)
+=== code
+resumo = [{"treino_fim": c["treino_fim"], "teste_ini": c["teste_ini"], "teste_fim": c["teste_fim"]} for c in cortes]
+entregar(2, {"n_cortes": len(cortes), "horizonte": HORIZONTE, "usa_futuro": usa_futuro, "cortes": resumo})
+conferir(2)
+=== md
+## ✋ Sua vez
+
+- O que mudaria no erro medido se os cortes fossem sorteados em vez de no tempo?
+- Por que a janela de treino cresce, em vez de deslizar com tamanho fixo?

@@ -1,0 +1,60 @@
+=== md
+# Etapa 1 — A série e a régua
+
+> Roteiro completo em `trilha/01_serie_e_regua/README.md`
+
+Antes de qualquer modelo: **olhar a série** e **montar a régua**. A régua é o
+baseline — a previsão mais boba que já funciona. Nenhum modelo vale a pena se
+não bater a régua.
+=== code
+import matplotlib.pyplot as plt
+
+from liga import serie, fazer_cortes, regua, entregar, conferir
+
+s = serie()
+print("dias:", len(s), "| de", s.index.min().date(), "a", s.index.max().date())
+s.tail(14)
+=== md
+## 1.1 As três estações da série
+
+Toda série tem **tendência**, **sazonalidade** e **ruído**. Aqui a sazonalidade
+é forte por **dia da semana**: a segunda sai vazia, a sexta sai cheia.
+=== code
+por_dia = s.groupby(s.index.dayofweek).mean()
+por_dia.index = ["seg", "ter", "qua", "qui", "sex", "sáb", "dom"]
+por_dia.round(0)
+=== code
+s.iloc[-120:].plot(figsize=(11, 3), title="peso diário (últimos 120 dias)")
+plt.show()
+=== md
+## 1.2 Os cortes do backtesting
+
+Para medir honesto, a série é dividida em **cortes que avançam no tempo**: cada
+corte treina até um dia e prevê os 7 dias seguintes, sem olhar o futuro.
+=== code
+cortes = fazer_cortes(s)
+print("cortes:", len(cortes), "| horizonte:", len(range(7)))
+cortes[0], cortes[-1]
+=== md
+## 1.3 A régua: três baselines
+
+- **naive:** repete o último dia.
+- **sazonal:** repete a mesma semana anterior (o que mais respeita o dia da semana).
+- **média móvel:** repete a média dos últimos 7 dias.
+
+O baseline a bater é o **sazonal**.
+=== code
+resultado = regua(s, cortes)
+resultado
+=== md
+## 1.4 A sua entrega
+
+`entregar` grava o resultado em `resultados/01.json`. A prova lê esse arquivo.
+=== code
+entregar(1, resultado)
+conferir(1)
+=== md
+## ✋ Sua vez
+
+- Qual baseline teve o menor erro? Por que faz sentido na série da Liga?
+- Olhe o gráfico: dá para ver a sazonalidade semanal a olho nu?

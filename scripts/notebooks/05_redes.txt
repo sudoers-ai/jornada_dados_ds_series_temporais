@@ -1,0 +1,38 @@
+=== md
+# Etapa 5 — Redes
+
+> Roteiro completo em `trilha/05_redes/README.md`
+
+A terceira família: uma **rede neural simples** (MLP) sobre os mesmos
+atributos. A regra do jogo: ela **entra na mesma tabela de comparação**, com
+os mesmos cortes — mesmo que não seja a melhor. Comparar é o que vale.
+=== code
+from liga import serie, fazer_cortes, regua, entregar, conferir
+from liga.modelos import backtest_ml, modelo_rede, modelo_boosting
+
+s = serie()
+cortes = fazer_cortes(s)
+=== md
+## 5.1 A rede, com escala e semente fixa
+
+A MLP precisa de atributos na mesma escala (`StandardScaler`) e de uma
+semente fixa, para dar o mesmo número em qualquer máquina.
+=== code
+resultado = backtest_ml(modelo_rede, s, cortes)
+resultado
+=== md
+## 5.2 A tabela das três famílias
+=== code
+base = regua(s, cortes)["mae_sazonal"]
+boosting = backtest_ml(modelo_boosting, s, cortes)["mae"]
+print("sazonal:  %.1f kg" % base)
+print("boosting: %.1f kg" % boosting)
+print("rede:     %.1f kg" % resultado["mae"])
+=== code
+entregar(5, {"mae_rede": resultado["mae"]})
+conferir(5)
+=== md
+## ✋ Sua vez
+
+- A rede ganhou do boosting? E do baseline? O que isso diz sobre o tamanho dos dados?
+- Por que fixar a semente e a escala importa para a comparação ser justa?

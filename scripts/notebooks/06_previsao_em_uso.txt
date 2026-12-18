@@ -1,0 +1,38 @@
+=== md
+# Etapa 6 — A previsão em uso
+
+> Roteiro completo em `trilha/06_previsao_em_uso/README.md`
+
+Prever um número só não decide frota. A logística precisa de uma **faixa** (até
+quanto pode vir) e de uma **decisão**: quantos caminhões para a semana que vem.
+=== code
+from liga import serie, fazer_cortes, entregar, conferir
+from liga.modelos import intervalo_frota
+
+s = serie()
+cortes = fazer_cortes(s)
+=== md
+## 6.1 A faixa de incerteza
+
+No nível de **80%**, a faixa do SARIMA deve conter cerca de 80% dos dias reais
+do teste (a **cobertura**). Se cobrir muito menos, a faixa está otimista demais.
+=== code
+resultado = intervalo_frota(s, cortes, order=(1, 1, 1), seasonal_order=(1, 0, 1, 7),
+                            nivel=0.80, capacidade_kg=1200)
+resultado
+=== md
+## 6.2 Da faixa para a frota
+
+Para a semana que vem, somamos o **limite superior** de cada dia e dividimos
+pela capacidade do caminhão (1200 kg): é a frota que cobre o pior caso provável.
+=== code
+print("cobertura: %.0f%% (prometido 80%%)" % (resultado["cobertura"] * 100))
+print("caminhões para a semana:", resultado["caminhoes"])
+=== code
+entregar(6, resultado)
+conferir(6)
+=== md
+## ✋ Sua vez
+
+- Se a Liga aceitar faltar caminhão em 1 dia a cada 5, que nível de faixa usar?
+- Dimensionar a frota pelo limite superior custa caminhão ocioso. Quando vale a pena?

@@ -1,0 +1,66 @@
+# 5️⃣ Redes
+
+> ⬅️ Anterior: [4. Boosting com lags](../04_boosting_lags/README.md) · [README principal](../../README.md) · Etapa 5 de 6
+
+| | |
+|---|---|
+| **Notebook** | `notebooks/05_redes.ipynb` |
+| **Você constrói** | uma rede neural simples (MLP) sobre os mesmos atributos |
+| **A prova** | `make conferir e=5` |
+| **Tempo** | 30 minutos |
+
+## 🎯 Por que esta etapa existe
+
+A terceira família: uma **rede neural simples**. A regra do jogo é entrar na **mesma tabela de comparação**, com os mesmos cortes — mesmo que não seja a melhor. Em dados pequenos, muitas vezes a rede perde para o boosting, e está tudo bem: o valor está em comparar.
+
+## 📺 Antes de começar
+
+Esta etapa ainda não tem uma aula dedicada no canal. O roteiro é suficiente.
+
+## ▶️ Passo a passo
+
+1. Abra o notebook `05_redes.ipynb`.
+2. Rode a 5.1: a rede com escala (`StandardScaler`) e semente fixa.
+3. Rode a 5.2 e compare as três famílias na mesma régua.
+4. Rode a célula de entrega e confira.
+
+## ✅ A prova
+
+```bash
+make conferir e=5
+```
+
+```text
+  ✅ rede = ... kg, como esperado
+  a rede entra na mesma tabela de comparacao, mesmo que nao seja a melhor.
+
+✅ Etapa 5 concluida!
+```
+
+O `make conferir e=5` lê a sua entrega (`resultados/05.json`), gravada pelo
+notebook, e compara com o número de referência. Sem rodar o notebook, não há entrega, e a
+prova reprova: é assim que nenhuma etapa passa só por subir o ambiente.
+
+## ✋ Sua vez
+
+As perguntas abaixo não entram na conferência automática — a resposta é sua, para gravar no
+notebook (ou no seu caderno) e levar para a aula:
+
+- A rede ganhou do boosting? E do baseline? O que isso diz sobre o tamanho dos dados?
+- Por que fixar a semente e a escala importa para a comparação ser justa?
+
+## 🆘 Se deu errado
+
+| O que apareceu | O que fazer |
+|---|---|
+| um MAE diferente | Use `modelo_rede` (MLP com `StandardScaler` e `random_state=42`) |
+| Travei | `make gabarito e=5` aplica a resposta pronta |
+
+## ✅ Antes de seguir
+
+* [ ] `make conferir e=5` terminou com **✅ Etapa 5 concluída**
+* [ ] Respondi as perguntas de **Sua vez**
+
+---
+
+# ➡️ Continue em [6. A previsão em uso](../06_previsao_em_uso/README.md)

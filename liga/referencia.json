@@ -1,0 +1,80 @@
+{
+ "1": {
+  "mae_naive": 256.54,
+  "mae_sazonal": 127.64,
+  "mae_media_movel": 263.18
+ },
+ "2": {
+  "n_cortes": 8,
+  "horizonte": 7,
+  "usa_futuro": false,
+  "cortes": [
+   {
+    "treino_fim": "2024-11-05",
+    "teste_ini": "2024-11-06",
+    "teste_fim": "2024-11-12"
+   },
+   {
+    "treino_fim": "2024-11-12",
+    "teste_ini": "2024-11-13",
+    "teste_fim": "2024-11-19"
+   },
+   {
+    "treino_fim": "2024-11-19",
+    "teste_ini": "2024-11-20",
+    "teste_fim": "2024-11-26"
+   },
+   {
+    "treino_fim": "2024-11-26",
+    "teste_ini": "2024-11-27",
+    "teste_fim": "2024-12-03"
+   },
+   {
+    "treino_fim": "2024-12-03",
+    "teste_ini": "2024-12-04",
+    "teste_fim": "2024-12-10"
+   },
+   {
+    "treino_fim": "2024-12-10",
+    "teste_ini": "2024-12-11",
+    "teste_fim": "2024-12-17"
+   },
+   {
+    "treino_fim": "2024-12-17",
+    "teste_ini": "2024-12-18",
+    "teste_fim": "2024-12-24"
+   },
+   {
+    "treino_fim": "2024-12-24",
+    "teste_ini": "2024-12-25",
+    "teste_fim": "2024-12-31"
+   }
+  ]
+ },
+ "3": {
+  "mae_sarima": 118.53,
+  "order": [
+   1,
+   1,
+   1
+  ],
+  "seasonal_order": [
+   1,
+   0,
+   1,
+   7
+  ]
+ },
+ "4": {
+  "mae_boosting": 114.34
+ },
+ "5": {
+  "mae_rede": 116.67
+ },
+ "6": {
+  "cobertura": 0.875,
+  "nivel": 0.8,
+  "capacidade_kg": 1200,
+  "caminhoes": 6
+ }
+}

@@ -1,0 +1,70 @@
+# 1️⃣ A série e a régua
+
+> ⬅️ Anterior: [README principal](../../README.md) · [README principal](../../README.md) · Etapa 1 de 6
+
+| | |
+|---|---|
+| **Notebook** | `notebooks/01_serie_e_regua.ipynb` |
+| **Você constrói** | a tendência, a sazonalidade e os três baselines (a régua) |
+| **A prova** | `make conferir e=1` |
+| **Tempo** | 35 minutos |
+
+## 🎯 Por que esta etapa existe
+
+Antes de treinar qualquer modelo é preciso **olhar a série** e **montar a régua**: a previsão mais simples que já funciona. Um modelo só vale a pena se bater a régua. Aqui a régua é o **baseline sazonal** — repetir a mesma semana anterior.
+
+## 📺 Antes de começar (opcional)
+
+- [Modelagem supervisionada: regressão](https://www.youtube.com/watch?v=eKaOJot51bM&list=PLG3GQy8QFLFg)
+- [Avaliação de modelos (o erro)](https://www.youtube.com/watch?v=nLCIvI3KPtw&list=PLG3GQy8QFLFg)
+
+## ▶️ Passo a passo
+
+1. Abra o notebook `01_serie_e_regua.ipynb`.
+2. Rode a 1.1 e veja a sazonalidade semanal: segunda baixa, sexta alta.
+3. Rode a 1.2 (os cortes) e a 1.3 (os três baselines).
+4. Rode a 1.4: ela grava a sua entrega e confere.
+
+## ✅ A prova
+
+```bash
+make conferir e=1
+```
+
+```text
+  ✅ naive = ... kg, como esperado
+  ✅ sazonal = ... kg, como esperado
+  ✅ media movel = ... kg, como esperado
+  ✅ o baseline a bater e o sazonal
+
+✅ Etapa 1 concluida!
+```
+
+O `make conferir e=1` lê a sua entrega (`resultados/01.json`), gravada pelo
+notebook, e compara com o número de referência. Sem rodar o notebook, não há entrega, e a
+prova reprova: é assim que nenhuma etapa passa só por subir o ambiente.
+
+## ✋ Sua vez
+
+As perguntas abaixo não entram na conferência automática — a resposta é sua, para gravar no
+notebook (ou no seu caderno) e levar para a aula:
+
+- Qual baseline teve o menor erro? Por que faz sentido nesta série?
+- Dá para ver a sazonalidade semanal no gráfico a olho nu?
+
+## 🆘 Se deu errado
+
+| O que apareceu | O que fazer |
+|---|---|
+| `a série ainda não foi gerada` | Rode `make carregar` no terminal |
+| um MAE diferente do esperado | Confira que usou `regua(s, cortes)`, sem mexer nos cortes |
+| Travei | `make gabarito e=1` aplica a resposta pronta |
+
+## ✅ Antes de seguir
+
+* [ ] `make conferir e=1` terminou com **✅ Etapa 1 concluída**
+* [ ] Respondi as perguntas de **Sua vez**
+
+---
+
+# ➡️ Continue em [2. Validar no tempo](../02_validar_no_tempo/README.md)
