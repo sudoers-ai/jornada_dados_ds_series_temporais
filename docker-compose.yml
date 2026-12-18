@@ -1,0 +1,43 @@
+# ==========================================================================
+# Liga Sudoers - Series Temporais
+#
+#   jupyter    JupyterLab com pandas, scikit-learn e statsmodels: onde voce
+#              trabalha. Nao precisa de banco: a serie e um arquivo (CSV),
+#              gerado na primeira vez, igual em qualquer maquina.
+#
+# Repositorio AUTOCONTIDO: nao depende de nenhum outro repo no ar.
+# A porta so fica visivel na sua maquina (127.0.0.1).
+# ==========================================================================
+name: jornada_dados_ds_series_temporais
+
+services:
+
+  jupyter:
+    build: ./ferramentas
+    image: jornada_dados_ds_series_temporais/jupyter
+    container_name: jornada_dados_ds_series_temporais_jupyter
+    # roda com o SEU usuario: os notebooks que voce salvar continuam seus
+    user: "${UID:-1000}:${GID:-1000}"
+    environment:
+      TZ: America/Sao_Paulo
+      PYTHONPATH: /app
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      NUMEXPR_NUM_THREADS: "1"
+      PYTHONHASHSEED: "0"
+    ports:
+      - "127.0.0.1:${PORTA_JUPYTER:-9440}:8888"
+    volumes:
+      - ./:/app
+    working_dir: /app
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8888/api >/dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+    networks: [serie_net]
+
+networks:
+  serie_net:
+    name: jornada_dados_ds_series_temporais_net

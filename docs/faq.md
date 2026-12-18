@@ -1,0 +1,25 @@
+# ❓ FAQ — os erros mais comuns
+
+> ⬅️ [README principal](../README.md)
+
+**`make: command not found`** — No Linux/Mac, instale o `make`. No Windows, veja
+o [guia do Windows](windows.md): os comandos vão no terminal do Ubuntu.
+
+**`Cannot connect to the Docker daemon`** — O Docker não está aberto. No Linux,
+`sudo systemctl start docker`; no Windows/Mac, abra o Docker Desktop.
+
+**`a série ainda não foi gerada `** — Rode `make carregar`.
+
+**A porta 9440 está ocupada** — Abra o `.env` e troque `PORTA_JUPYTER=9440` por
+outra, ex. `9441`. Rode `make subir` de novo. O endereço passa a ser a nova porta.
+
+**O `make conferir e=N` reprova com um número diferente do esperado** — Algo no
+caminho não é o que o roteiro pede. Leia a pista no ❌: ela aponta a etapa. Se
+travar, `make gabarito e=N` aplica a resposta, e aí vale a pena entender por quê.
+
+**O JupyterLab não abre** — `make status`. Espere o container ficar `healthy`.
+
+**Quero recomeçar uma etapa** — `make recomecar e=N` apaga só a sua entrega da
+etapa N.
+
+Não resolveu? `make diagnostico` e mande a saída ao instrutor.

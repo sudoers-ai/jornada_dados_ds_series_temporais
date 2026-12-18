@@ -1,0 +1,94 @@
+# 📈 Liga Sudoers — Séries Temporais
+
+> Disciplina de **Séries Temporais** do MBA de Data Science. Repositório
+> **autocontido**: roda sozinho, 100% Docker, com o passo a passo aqui. Não
+> depende de nenhum outro repositório no ar.
+
+A Liga transporta carga todo dia. O caminhão sai meio vazio na segunda e falta
+caminhão na sexta. A pergunta da disciplina é uma só:
+
+> **Quanto peso a Liga vai transportar na semana que vem?**
+
+Você vai da série crua até uma previsão com faixa de incerteza que decide
+quantos caminhões pedir — passando por baseline, validação no tempo, SARIMA,
+boosting e uma rede, todos medidos na mesma régua.
+
+## 🗺️ A trilha
+
+| Etapa | O que você constrói | A prova |
+|---|---|---|
+| [1. A série e a régua](trilha/01_serie_e_regua/README.md) | tendência, sazonalidade e os baselines | `make conferir e=1` |
+| [2. Validar no tempo](trilha/02_validar_no_tempo/README.md) | os cortes que avançam no tempo | `make conferir e=2` |
+| [3. ARIMA e SARIMA](trilha/03_arima_sarima/README.md) | a previsão clássica | `make conferir e=3` |
+| [4. Boosting com lags](trilha/04_boosting_lags/README.md) | árvores com defasagens e calendário | `make conferir e=4` |
+| [5. Redes](trilha/05_redes/README.md) | uma rede neural simples | `make conferir e=5` |
+| [6. A previsão em uso](trilha/06_previsao_em_uso/README.md) | a faixa de incerteza e a frota | `make conferir e=6` |
+
+As **6 etapas contam** no passo a passo. Depois vêm os [chamados do dia a
+dia](cenarios/README.md) e os [desafios](desafios/desafios.md).
+
+## 💻 No Windows
+
+Siga antes o [guia do Windows com WSL2](docs/windows.md). No Linux e no Mac,
+é só ter Docker e `make`.
+
+## 1. Confira o terreno
+
+```bash
+make verificar
+```
+
+Confere o Docker, a porta e a memória. Dá problema de porta ocupada? O arquivo
+`.env` diz como trocar.
+
+## 2. Suba o ambiente
+
+```bash
+make subir
+```
+
+Na primeira vez, baixa a imagem, sobe o JupyterLab e **gera a série** (um
+arquivo `dados/serie_peso.csv`, determinista: os mesmos números em qualquer
+máquina). Ao terminar, abra o endereço que aparece (por padrão
+**http://localhost:9440**).
+
+## 3. Faça o passo a passo
+
+Para cada etapa: abra o notebook, rode as células **lendo o texto antes**, e no
+fim rode a conferência. O notebook grava a sua entrega em `resultados/`, e a
+prova compara com o número certo.
+
+| Comando | O que faz |
+|---|---|
+| `make status` | onde eu parei? o serviço e o resumo de cada etapa |
+| `make conferir e=N` | fiz certo? uma etapa, item por item |
+| `make progresso` | o placar: o que já está pronto |
+| `make gabarito e=N` | travou? aplica a resposta pronta da etapa |
+| `make recomecar e=N` | apaga a sua entrega de uma etapa, para refazer |
+
+Toda etapa tem uma seção **Sua vez**, com perguntas que a conferência não
+corrige: a resposta é sua, para gravar e levar à aula.
+
+## 4. Os chamados do dia a dia
+
+Terminou a trilha? Alguém da Liga traz um problema de verdade, sem dizer a
+causa. Veja [cenarios/README.md](cenarios/README.md).
+
+```bash
+make cenarios          # a lista dos chamados
+make cenario c=j1      # abre o j1
+make conferir c=j1     # roda o seu script e confere
+make dica c=j1         # travou? uma dica por vez (são 3)
+```
+
+## 🆘 Ajuda
+
+- [docs/comandos.md](docs/comandos.md) — o que cada `make` faz por baixo
+- [docs/faq.md](docs/faq.md) — os erros mais comuns
+- [docs/glossario.md](docs/glossario.md) — os termos da disciplina
+- [docs/dados.md](docs/dados.md) — como a série é gerada
+- [docs/checklist.md](docs/checklist.md) — o checklist do aluno
+- `make diagnostico` — junta tudo que o instrutor precisa para te ajudar
+
+> As **moedas da Liga** e os prazos são do app (Jornada). Este repositório não
+> sabe de moedas: ele só diz se o seu resultado está certo.
