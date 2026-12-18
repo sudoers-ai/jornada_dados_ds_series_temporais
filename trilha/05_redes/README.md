@@ -32,7 +32,7 @@ make conferir e=5
 
 ```text
   ✅ rede = ... kg, como esperado
-  a rede entra na mesma tabela de comparacao, mesmo que nao seja a melhor.
+  a rede entra na mesma tabela de comparação, mesmo que não seja a melhor.
 
 ✅ Etapa 5 concluida!
 ```

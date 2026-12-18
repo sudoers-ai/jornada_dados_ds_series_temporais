@@ -1,6 +1,6 @@
 **Como resolver**
 
-Os tres baselines ja vem de `regua()`. Escolha o de menor erro e compare o
+Os três baselines já vêm de `regua()`. Escolha o de menor erro e compare o
 modelo com ele:
 
 ```python

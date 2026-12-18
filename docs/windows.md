@@ -2,22 +2,22 @@
 
 > ⬅️ [README principal](../README.md)
 
-Este repositorio roda em Linux. No Windows, isso se resolve com o **WSL2**: um
-Linux de verdade rodando dentro do Windows, mantido pela Microsoft. Voce
+Este repositório roda em Linux. No Windows, isso se resolve com o **WSL2**: um
+Linux de verdade rodando dentro do Windows, mantido pela Microsoft. Você
 prepara uma vez e usa na disciplina inteira.
 
-Sao quatro passos, cerca de 20 minutos (a maior parte e download).
+São quatro passos, cerca de 20 minutos (a maior parte é download).
 
 | Passo | O que instala | Onde |
 |---|---|---|
 | 1 | WSL2 com Ubuntu | PowerShell |
 | 2 | Docker Desktop, ligado ao WSL | Windows |
 | 3 | `make` e `git` | terminal do Ubuntu |
-| 4 | O repositorio | terminal do Ubuntu |
+| 4 | O repositório | terminal do Ubuntu |
 
 > ⚠️ **A regra que evita quase todos os problemas:** depois do passo 1,
-> **todos os comandos da trilha sao digitados no terminal do Ubuntu**, nunca
-> no PowerShell. O PowerShell nao tem `make` e nao roda os scripts.
+> **todos os comandos da trilha são digitados no terminal do Ubuntu**, nunca
+> no PowerShell. O PowerShell não tem `make` e não roda os scripts.
 
 ---
 
@@ -30,8 +30,8 @@ wsl --install
 ```
 
 **Reinicie o computador** quando terminar. Depois, o Ubuntu abre sozinho e pede
-para criar um **usuario e uma senha do Linux**. Anote a senha (ela nao aparece
-na tela ao digitar — e normal).
+para criar um **usuário e uma senha do Linux**. Anote a senha (ela não aparece
+na tela ao digitar — é normal).
 
 Confira, ainda no PowerShell:
 
@@ -63,8 +63,8 @@ docker --version
 docker compose version
 ```
 
-> O Docker Desktop precisa estar aberto sempre que voce for trabalhar. Se o
-> terminal responder `Cannot connect to the Docker daemon`, ele esta fechado.
+> O Docker Desktop precisa estar aberto sempre que você for trabalhar. Se o
+> terminal responder `Cannot connect to the Docker daemon`, ele está fechado.
 
 ---
 
@@ -78,7 +78,7 @@ sudo apt update && sudo apt install -y make git
 
 ---
 
-## Passo 4 — Baixar o repositorio no lugar certo
+## Passo 4 — Baixar o repositório no lugar certo
 
 No terminal do Ubuntu:
 
@@ -88,7 +88,7 @@ git clone https://github.com/sudoers-ai/jornada_dados_ds_series_temporais.git
 cd jornada_dados_ds_series_temporais
 ```
 
-> ⚠️ **Clone dentro do Linux (`~`), e nao numa pasta do Windows (`/mnt/c/...`).**
+> ⚠️ **Clone dentro do Linux (`~`), e não numa pasta do Windows (`/mnt/c/...`).**
 > O Docker fica muito mais lento lendo arquivos do disco do Windows, e os
 > finais de linha podem quebrar os scripts.
 
@@ -98,14 +98,14 @@ Pronto. Volte ao README principal e siga do **`make verificar`**.
 
 ## Dicas para o dia a dia no Windows
 
-**Abrir o JupyterLab.** Use o navegador do proprio Windows:
-**http://localhost:9440**. Voce **nao** precisa instalar Python nem Jupyter no
+**Abrir o JupyterLab.** Use o navegador do próprio Windows:
+**http://localhost:9440**. Você **não** precisa instalar Python nem Jupyter no
 Windows.
 
-> Ja tem Jupyter no Windows? Sem problema: o da disciplina usa a porta **9440**,
+> Já tem Jupyter no Windows? Sem problema: o da disciplina usa a porta **9440**,
 > e abre direto na pasta `notebooks`.
 
-**Onde ficam os notebooks que voce salva.** Em `~/jornada_dados_ds_series_temporais/notebooks`.
+**Onde ficam os notebooks que você salva.** Em `~/jornada_dados_ds_series_temporais/notebooks`.
 
 **Colar no terminal.** `Ctrl+Shift+V` ou botao direito do mouse.
 
@@ -117,13 +117,13 @@ Windows.
 
 | O que apareceu | O que fazer |
 |---|---|
-| `make: command not found` | Voce esta no PowerShell, ou pulou o passo 3. Abra o terminal do **Ubuntu** |
+| `make: command not found` | Você está no PowerShell, ou pulou o passo 3. Abra o terminal do **Ubuntu** |
 | `Cannot connect to the Docker daemon` | Abra o Docker Desktop e espere a baleia parar |
-| `wsl --install` nao e reconhecido | Rode o Windows Update e tente de novo |
+| `wsl --install` não é reconhecido | Rode o Windows Update e tente de novo |
 | Tudo muito lento | Rode `pwd`. Se comecar com `/mnt/`, clone de novo dentro de `~` (passo 4) |
 | `$'\r': command not found` | Clone de novo **pelo terminal do Ubuntu**, dentro de `~` |
-| `http://localhost:9440` nao abre | `make status`: espere o container ficar `healthy` |
+| `http://localhost:9440` não abre | `make status`: espere o container ficar `healthy` |
 | `ports are not available` no `make subir` | Outro programa usa a porta 9440. Abra o `.env`, troque `PORTA_JUPYTER=9440` por `9441`, salve e rode de novo |
 
-Nao resolveu? Rode `make diagnostico`, copie a saida e mande ao instrutor. Veja
-tambem o [FAQ geral](./faq.md).
+Não resolveu? Rode `make diagnostico`, copie a saída e mande ao instrutor. Veja
+também o [FAQ geral](./faq.md).

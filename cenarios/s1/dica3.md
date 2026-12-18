@@ -1,7 +1,7 @@
 **Como resolver**
 
-A tabela ja vem de `tabela_frota(NIVEIS)`, com a cobertura e os caminhoes de
-cada nivel. Filtre os que cobrem a meta e pegue o mais barato:
+A tabela já vem de `tabela_frota(NIVEIS)`, com a cobertura e os caminhões de
+cada nível. Filtre os que cobrem a meta e pegue o mais barato:
 
 ```python
 tab = tabela_frota(NIVEIS)

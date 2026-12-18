@@ -1,6 +1,6 @@
-**O que esta errado**
+**O que está errado**
 
-A serie tem **sazonalidade semanal**: o peso depende do dia da semana. Uma
-media de 7 dias joga essa diferenca fora. A previsao mais simples que respeita
-o dia da semana e o **baseline sazonal**: o que aconteceu no mesmo dia da
+A série tem **sazonalidade semanal**: o peso depende do dia da semana. Uma
+média de 7 dias joga essa diferença fora. A previsão mais simples que respeita
+o dia da semana é o **baseline sazonal**: o que aconteceu no mesmo dia da
 semana passada.

@@ -1,18 +1,18 @@
-# A previsao da semana ignorou a sexta-feira
+# A previsão da semana ignorou a sexta-feira
 
-**De:** Marina, da Logistica
+**De:** Marina, da Logística
 
-> O relatorio preve o mesmo peso para todo dia da semana. So que a nossa
-> segunda sai com o caminhao quase vazio e a sexta sai lotada — e o script
-> `chamados/j1.py` manda o mesmo numero para os dois. Ai sobra caminhao na
-> segunda e falta na sexta. Da para a previsao respeitar o dia da semana?
+> O relatório prevê o mesmo peso para todo dia da semana. Só que a nossa
+> segunda sai com o caminhão quase vazio e a sexta sai lotada — e o script
+> `chamados/j1.py` manda o mesmo número para os dois. Aí sobra caminhão na
+> segunda e falta na sexta. Dá para a previsão respeitar o dia da semana?
 
-**Esta resolvido quando:** a previsao varia com o dia da semana, a sexta preve mais que a segunda e o erro da semana fica abaixo do da media achatada.
+**Está resolvido quando:** a previsão varia com o dia da semana, a sexta prevê mais que a segunda e o erro da semana fica abaixo do da média achatada.
 
 ## Como resolver
 
 1. Abra o `chamados/j1.py` (no JupyterLab ou no seu editor).
-2. Troque a media unica por uma previsao que olhe o mesmo dia da semana anterior.
+2. Troque a média única por uma previsão que olhe o mesmo dia da semana anterior.
 3. Confira: `make conferir c=j1`
 
-Nao mexa na serie: o padrao por dia da semana ja esta nos dados.
+Não mexa na série: o padrão por dia da semana já está nos dados.

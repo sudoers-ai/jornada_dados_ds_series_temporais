@@ -1,7 +1,7 @@
 **Como resolver**
 
-Os 7 dias anteriores a semana que voce vai prever sao, em ordem, a previsao de
-cada dia da semana seguinte (mesma segunda, mesma terca...):
+Os 7 dias anteriores a semana que você vai prever são, em ordem, a previsão de
+cada dia da semana seguinte (mesma segunda, mesma terça...):
 
 ```python
 previsoes = list(treino.iloc[-7:])

@@ -1,21 +1,21 @@
-# Quantos caminhoes para a semana que vem?
+# Quantos caminhões para a semana que vem?
 
 **De:** Carlos, do Planejamento
 
-> Nas ultimas semanas faltou caminhao em alguns dias e sobrou em outros. Nao
+> Nas últimas semanas faltou caminhão em alguns dias e sobrou em outros. Não
 > quero mais faltar: preciso cobrir **pelo menos 85% dos dias** sem ficar sem
-> caminhao. Mas tambem nao quero pagar caminhao vazio a toa. Da para olhar a
-> faixa de incerteza do modelo, ver quantos caminhoes cada nivel pede, e me
-> dizer com quantos eu fecho a semana? O calculo esta em `chamados/s1.py`.
+> caminhão. Mas também não quero pagar caminhão vazio à toa. Dá para olhar a
+> faixa de incerteza do modelo, ver quantos caminhões cada nível pede, e me
+> dizer com quantos eu fecho a semana? O cálculo está em `chamados/s1.py`.
 
-**Esta resolvido quando:** a tabela de cada nivel bate com o backtest, e a escolha e o nivel MAIS BARATO (menos caminhoes) cuja cobertura medida chega a 85%.
+**Está resolvido quando:** a tabela de cada nível bate com o backtest, e a escolha é o nível MAIS BARATO (menos caminhões) cuja cobertura medida chega a 85%.
 
 ## Como decidir
 
 1. Abra o `chamados/s1.py`.
-2. Para cada nivel (70%, 80%, 95%), veja a **cobertura medida** no backtest e **quantos caminhoes** a faixa pede para a semana.
-3. Escolha o nivel mais barato cuja cobertura chega aos 85% da meta.
-4. Diga o numero de caminhoes desse nivel.
+2. Para cada nível (70%, 80%, 95%), veja a **cobertura medida** no backtest e **quantos caminhões** a faixa pede para a semana.
+3. Escolha o nível mais barato cuja cobertura chega aos 85% da meta.
+4. Diga o número de caminhões desse nível.
 5. Confira: `make conferir c=s1`
 
-E um trade-off: subir o nivel cobre mais dias, mas pede mais caminhoes. A meta define onde parar.
+É um trade-off: subir o nível cobre mais dias, mas pede mais caminhões. A meta define onde parar.

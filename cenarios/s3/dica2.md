@@ -1,6 +1,6 @@
-**O que esta errado**
+**O que está errado**
 
 "Mais recente" nem sempre ganha: uma janela curta treina com poucos dias e o
-modelo fica instavel. Historico demais tambem pode atrapalhar se a serie mudou
-de regime. So o backtest decide - e ele precisa ser justo: mesmo teste para as
-tres janelas, mudando so o treino.
+modelo fica instável. Histórico demais também pode atrapalhar se a série mudou
+de regime. Só o backtest decide - e ele precisa ser justo: mesmo teste para as
+três janelas, mudando só o treino.

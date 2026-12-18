@@ -1,6 +1,6 @@
 **Como resolver**
 
-O `backtest_ml_janela` ja limita o treino sem mexer no teste. Meca as tres e
+O `backtest_ml_janela` já limita o treino sem mexer no teste. Meça as três e
 escolha a de menor erro:
 
 ```python

@@ -7,5 +7,5 @@ ganho_pct = (mae_sarima - mae_boosting) / mae_sarima * 100
 escolha = "boosting" if ganho_pct > 5.0 else "sarima"
 ```
 
-Meca os dois com os mesmos cortes (`backtest_sarima` e `backtest_ml`), senao a
-comparacao nao e justa.
+Meça os dois com os mesmos cortes (`backtest_sarima` e `backtest_ml`), senão a
+comparação não é justa.

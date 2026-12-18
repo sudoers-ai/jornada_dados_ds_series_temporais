@@ -1,5 +1,5 @@
 **Onde olhar**
 
-A linha do `chamados/j1.py` que calcula `media` resume os 7 ultimos dias num
-numero so. Repare que esse numero e repetido para os 7 dias da previsao: por
+A linha do `chamados/j1.py` que calcula `media` resume os 7 últimos dias num
+número só. Repare que esse número é repetido para os 7 dias da previsão: por
 isso segunda e sexta saem iguais.
