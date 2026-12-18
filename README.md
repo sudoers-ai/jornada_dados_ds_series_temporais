@@ -1,6 +1,8 @@
 # 📈 Liga Sudoers — Séries Temporais
 
-> Disciplina de **Séries Temporais** do MBA de Data Science. Repositório
+<!-- JORNADA_NOME: pendente -->
+
+> Parte da **Jornada de Dados**. Repositório
 > **autocontido**: roda sozinho, 100% Docker, com o passo a passo aqui. Não
 > depende de nenhum outro repositório no ar.
 
@@ -81,6 +83,19 @@ make conferir c=j1     # roda o seu script e confere
 make dica c=j1         # travou? uma dica por vez (são 3)
 ```
 
+## 📺 Recursos complementares
+
+O [Curso de Data Science do canal @TalkSudoers](https://www.youtube.com/playlist?list=PLG3GQy8QFLFg)
+é a base teórica. Cada roteiro de etapa indica os seus vídeos; a lista completa:
+
+**Séries Temporais**
+- [Modelagem supervisionada: regressão](https://www.youtube.com/watch?v=eKaOJot51bM&list=PLG3GQy8QFLFg)
+- [Avaliação de modelos (o erro)](https://www.youtube.com/watch?v=nLCIvI3KPtw&list=PLG3GQy8QFLFg)
+- [Validação cruzada](https://www.youtube.com/watch?v=5AKkCUHwn64&list=PLG3GQy8QFLFg)
+- [O que é overfitting (e o vazamento)](https://www.youtube.com/watch?v=Pixx1TFsshg&list=PLG3GQy8QFLFg)
+- [O que são modelos ensemble (bagging e boosting)](https://www.youtube.com/watch?v=jPF8I0gDteY&list=PLG3GQy8QFLFg)
+- [Feature engineering](https://www.youtube.com/watch?v=vG9AvjKCO5w&list=PLG3GQy8QFLFg)
+
 ## 🆘 Ajuda
 
 - [docs/comandos.md](docs/comandos.md) — o que cada `make` faz por baixo
@@ -90,5 +105,5 @@ make dica c=j1         # travou? uma dica por vez (são 3)
 - [docs/checklist.md](docs/checklist.md) — o checklist do aluno
 - `make diagnostico` — junta tudo que o instrutor precisa para te ajudar
 
-> As **moedas da Liga** e os prazos são do app (Jornada). Este repositório não
-> sabe de moedas: ele só diz se o seu resultado está certo.
+> Os **tokens de conhecimento** e os prazos são da Jornada. Este repositório não
+> sabe de tokens: ele só diz se o seu resultado está certo.

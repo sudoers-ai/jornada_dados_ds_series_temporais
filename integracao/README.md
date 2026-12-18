@@ -4,7 +4,7 @@
 
 Para quem mantém a Jornada. O aluno não precisa ler isto.
 
-Este repositório é **autocontido** e não sabe de moedas, prazos nem notas:
+Este repositório é **autocontido** e não sabe de tokens, prazos nem notas:
 quem cuida disso é o app. O contrato é simples.
 
 - **As etapas que contam:** 6 (de 1 a 6). O passo a passo vale 5 na nota.
