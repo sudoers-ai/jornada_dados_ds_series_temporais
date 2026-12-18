@@ -18,3 +18,9 @@
 4. Confira: `make conferir c=p1`
 
 O erro honesto vai ser maior — e é esse que você leva para a reunião.
+
+<!-- videos:inicio -->
+## 🎬 Vídeos que ajudam neste chamado
+
+- [Aula 08 - O que é Overfitting?](https://www.youtube.com/watch?v=Pixx1TFsshg)
+<!-- videos:fim -->

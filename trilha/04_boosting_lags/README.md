@@ -13,10 +13,12 @@
 
 Outra família: **árvores com boosting**. Elas não entendem tempo sozinhas — a gente dá o tempo em forma de **atributos**: defasagens (lags), média móvel defasada e calendário. A comparação usa **os mesmos cortes** da etapa 2, senão não é justa.
 
-## 📺 Antes de começar (opcional)
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
 
-- [O que são modelos ensemble (bagging e boosting)](https://www.youtube.com/watch?v=jPF8I0gDteY&list=PLG3GQy8QFLFg)
-- [Feature engineering](https://www.youtube.com/watch?v=vG9AvjKCO5w&list=PLG3GQy8QFLFg)
+- [Aula 04 - O que são modelos ensemble?](https://www.youtube.com/watch?v=jPF8I0gDteY)
+- [Aula 13 - Feature Engineering](https://www.youtube.com/watch?v=vG9AvjKCO5w)
+<!-- videos:fim -->
 
 ## ▶️ Passo a passo
 

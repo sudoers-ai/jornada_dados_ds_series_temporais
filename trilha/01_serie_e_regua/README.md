@@ -13,10 +13,13 @@
 
 Antes de treinar qualquer modelo é preciso **olhar a série** e **montar a régua**: a previsão mais simples que já funciona. Um modelo só vale a pena se bater a régua. Aqui a régua é o **baseline sazonal** — repetir a mesma semana anterior.
 
-## 📺 Antes de começar (opcional)
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
 
-- [Modelagem supervisionada: regressão](https://www.youtube.com/watch?v=eKaOJot51bM&list=PLG3GQy8QFLFg)
-- [Avaliação de modelos (o erro)](https://www.youtube.com/watch?v=nLCIvI3KPtw&list=PLG3GQy8QFLFg)
+- [Ajuste do Modelo Linear: RMSE e R²](https://www.youtube.com/shorts/iffnypx46Lo) — corte rápido
+- [Aula 01 - Modelagem Supervisionada - Regressão](https://www.youtube.com/watch?v=eKaOJot51bM)
+- [Aula 04 - Avaliação de Modelos](https://www.youtube.com/watch?v=nLCIvI3KPtw)
+<!-- videos:fim -->
 
 ## ▶️ Passo a passo
 

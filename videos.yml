@@ -1,0 +1,60 @@
+# videos.yml - videos e cortes do curso de Séries Temporais, por etapa e por chamado,
+# mais os cortes de apoio e as aulas para aprofundar. So ids: os titulos vem
+# SEMPRE do catalogo (verbatim). Nunca inventar id nem titulo.
+# Gere/confira com: python3 gerar_videos.py [--conferir]
+canal: "@TalkSudoers"
+catalogo: ferramentas/familia/videos/canal_2026-12-18.tsv
+curso_readme: README.md
+etapas_glob: trilha/*/README.md
+chamados_path: cenarios/{c}/chamado.md
+
+# Videos por etapa. A chave e o nome da pasta da etapa. O corte rapido (quando o
+# canal tem um que case) vem primeiro, depois as aulas. As aulas que ja estavam
+# ligadas a mao foram mantidas. Etapa sem nada que case fica sem secao.
+etapas:
+  01_serie_e_regua:
+    - iffnypx46Lo
+    - eKaOJot51bM
+    - nLCIvI3KPtw
+  02_validar_no_tempo:
+    - 5AKkCUHwn64
+    - Pixx1TFsshg
+  04_boosting_lags:
+    - jPF8I0gDteY
+    - vG9AvjKCO5w
+
+# Um corte por chamado do Junior quando o canal tem um que case; p e s so com casamento claro.
+chamados:
+  p1:
+    - Pixx1TFsshg
+
+# Cortes de apoio, agrupados por tema.
+apoio_titulo: "## 🎬 Cortes de apoio"
+apoio_intro: "Cortes rápidos sobre regressão, erro e vieses em modelos."
+apoio:
+  Regressão linear:
+    - Xr8maR6dN74
+    - NIags87SazU
+    - iffnypx46Lo
+    - 3nsip2lLkR4
+    - ROlHHzoNxzU
+    - v5_YwGYgZyw
+    - ED_7JidBIZg
+    - AcSMmpcDZQA
+    - KgAh7O0o8WE
+    - yuvMQiV84wg
+    - rF3FS_5lBWg
+  Vieses e bom senso em modelos:
+    - KQkx6nQ5IAk
+    - SzYp7v8MonU
+
+# Aulas mais longas, para quem quer ir alem da trilha (as que nao estao em nenhuma etapa).
+aprofundar_intro: "Aulas do [Curso do Data Science até o Machine Learning](https://www.youtube.com/playlist?list=PLG3GQy8QFLFg), a base teórica desta disciplina, que não ficaram em nenhuma etapa da trilha."
+aprofundar:
+  Machine Learning, do zero ao pipeline:
+    - 60SCiVw-p8s
+    - 7H4eg46n2qo
+    - h1tiPPxNIj4
+    - UDI1iL6KMgQ
+  Viés e variância:
+    - Wc5XE9vNK2o

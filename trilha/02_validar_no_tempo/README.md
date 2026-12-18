@@ -13,10 +13,12 @@
 
 Em série temporal, **sortear** treino e teste é trapaça: você treinaria com o futuro para prever o passado. A validação certa **avança no tempo** — janelas que crescem, cada uma prevendo os 7 dias seguintes. É o que segura todas as comparações das próximas etapas.
 
-## 📺 Antes de começar (opcional)
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
 
-- [Validação cruzada](https://www.youtube.com/watch?v=5AKkCUHwn64&list=PLG3GQy8QFLFg)
-- [O que é overfitting (e o vazamento)](https://www.youtube.com/watch?v=Pixx1TFsshg&list=PLG3GQy8QFLFg)
+- [Aula 16 - Validação Cruzada](https://www.youtube.com/watch?v=5AKkCUHwn64)
+- [Aula 08 - O que é Overfitting?](https://www.youtube.com/watch?v=Pixx1TFsshg)
+<!-- videos:fim -->
 
 ## ▶️ Passo a passo
 
