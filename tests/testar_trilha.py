@@ -5,7 +5,8 @@ Ferramenta de quem MANTEM o repositorio:
 
     make testar-trilha                             (roda tudo e confere)
     make testar-trilha args=--salvar               (grava os executados em saida/)
-    make testar-trilha args=--gerar-referencia     (regrava liga/referencia.json)
+    args=--gerar-referencia regrava liga/referencia.json (so com a pasta privada
+    sobreposta: scripts/trilha_privada.sh)
 
 Os notebooks originais NAO sao alterados. Antes, apaga as entregas (resultados/).
 Falha se uma celula der erro, se uma conferencia nao fechar ou se ela passar

@@ -14,8 +14,9 @@ o [guia do Windows](windows.md): os comandos vão no terminal do Ubuntu.
 outra, ex. `9441`. Rode `make subir` de novo. O endereço passa a ser a nova porta.
 
 **O `make conferir e=N` reprova com um número diferente do esperado** — Algo no
-caminho não é o que o roteiro pede. Leia a pista no ❌: ela aponta a etapa. Se
-travar, `make gabarito e=N` aplica a resposta, e aí vale a pena entender por quê.
+caminho não é o que o roteiro pede. Leia a pista no ❌: ela aponta a etapa.
+
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=N` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 **O JupyterLab não abre** — `make status`. Espere o container ficar `healthy`.
 
