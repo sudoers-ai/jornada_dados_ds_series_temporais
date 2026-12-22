@@ -37,7 +37,7 @@ Siga antes o [guia do Windows com WSL2](docs/windows.md). No Linux e no Mac,
 ## Instalar
 
 Você vai precisar do Docker aberto. Só isso. Reserve cerca de **3 GB de RAM**
-para o Docker e **2,5 GB de disco** para as ferramentas.
+para o Docker e **2 GB de disco** para as ferramentas.
 
 1. `make instalar` — baixa as ferramentas prontas da Jornada (só na primeira
    vez; depois fica guardado no seu computador).
