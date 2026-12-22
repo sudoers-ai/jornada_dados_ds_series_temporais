@@ -1,6 +1,7 @@
 # 📈 Liga Sudoers — Séries Temporais
 
-<!-- JORNADA_NOME: pendente -->
+> 🗺️ **Na Jornada, este curso é «O caminhão que sai meio vazio».** Você prevê o peso do dia a dia com a faixa de incerteza, para que a frota cubra a semana sem sobra nem falta.
+> Veja onde ele fica no [Mapa da Jornada](https://sudoers-ai.github.io/#/mapa/jornada_dados_ds_series_temporais) e [como a Jornada funciona](https://sudoers-ai.github.io/#/como).
 
 > Parte da **Jornada de Dados**. Repositório
 > **autocontido**: roda sozinho, 100% Docker, com o passo a passo aqui. Não
