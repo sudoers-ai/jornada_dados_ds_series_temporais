@@ -7,7 +7,7 @@ Prever um número só não decide frota. A logística precisa de uma **faixa** (
 quanto pode vir) e de uma **decisão**: quantos caminhões para a semana que vem.
 === code
 from liga import serie, fazer_cortes, entregar, conferir
-from liga.modelos import intervalo_frota
+from liga.modelos import tabela_frota
 
 s = serie()
 cortes = fazer_cortes(s)
@@ -17,22 +17,32 @@ cortes = fazer_cortes(s)
 No nível de **80%**, a faixa do SARIMA deve conter cerca de 80% dos dias reais
 do teste (a **cobertura**). Se cobrir muito menos, a faixa está otimista demais.
 === code
-resultado = intervalo_frota(s, cortes, order=(1, 1, 1), seasonal_order=(1, 0, 1, 7),
-                            nivel=0.80, capacidade_kg=1200)
-resultado
+faixa = tabela_frota([0.80], s, cortes, capacidade_kg=1200)[0.80]
+print("cobertura: %.0f%% (prometido 80%%)" % (faixa["cobertura"] * 100))
+print("semana que vem, soma dos limites superiores: %.0f kg" % faixa["soma_alto"])
 === md
 ## 6.2 Da faixa para a frota
 
-Para a semana que vem, somamos o **limite superior** de cada dia e dividimos
-pela capacidade do caminhão (1200 kg): é a frota que cobre o pior caso provável.
+Para a semana que vem, somamos o **limite superior** de cada dia: é o pior caso
+provável. A frota tem que carregar essa soma, com caminhões de 1200 kg.
+
+## ✋ Sua vez (cerca de 5 minutos)
+
+Quantos caminhões a semana pede? Faça a conta a partir de `faixa["soma_alto"]` e
+guarde em `caminhoes`. Lembre que caminhão não se divide.
 === code
-print("cobertura: %.0f%% (prometido 80%%)" % (resultado["cobertura"] * 100))
-print("caminhões para a semana:", resultado["caminhoes"])
+# ✋ SUA VEZ: troque o None pela quantidade de caminhões.
+caminhoes = None
 === code
-entregar(6, resultado)
+if caminhoes is not None:
+    print("caminhões para a semana:", caminhoes)
+    entregar(6, {"cobertura": faixa["cobertura"], "nivel": 0.80, "capacidade_kg": 1200,
+                 "caminhoes": int(caminhoes) if float(caminhoes).is_integer() else float(caminhoes)})
+else:
+    print("Falta a sua vez: calcule os caminhões na célula acima e rode de novo.")
 conferir(6)
 === md
-## ✋ Sua vez
+## 💭 Para pensar
 
 - Se a Liga aceitar faltar caminhão em 1 dia a cada 5, que nível de faixa usar?
 - Dimensionar a frota pelo limite superior custa caminhão ocioso. Quando vale a pena?

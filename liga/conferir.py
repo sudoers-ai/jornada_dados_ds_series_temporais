@@ -26,12 +26,12 @@ TOL_COB = 0.03     # cobertura
 _REF = None
 
 PISTAS = {
-    1: "o MAE sai do backtesting (regua(serie, cortes)): naive repete o ultimo dia, "
+    1: "o MAE sai do backtesting nos 8 cortes: naive repete o ultimo dia, "
        "sazonal repete a semana anterior, media_movel repete a media de 7 dias",
-    2: "os cortes vem de fazer_cortes(serie): 8 janelas que crescem no tempo, cada uma "
-       "prevendo os 7 dias seguintes; nenhuma pode comecar antes ou junto do fim do treino",
-    3: "SARIMA com order=(1,1,1) e seasonal_order=(1,0,1,7), ajustado a cada corte do backtesting",
-    4: "GradientBoosting (random_state=42) sobre os atributos de defasagem (lags 7, 14, 21), "
+    2: "sao 8 janelas que crescem no tempo, cada uma prevendo os 7 dias seguintes; "
+       "nenhuma pode comecar antes ou junto do fim do treino",
+    3: "releia a secao 3.1 do notebook: os termos de cada parte e o periodo, ajustados a cada corte",
+    4: "GradientBoosting (random_state=42) sobre tres defasagens semanais, "
        "a media movel defasada e o calendario, nos MESMOS cortes",
     5: "MLPRegressor (random_state=42) com StandardScaler, sobre os mesmos atributos e cortes",
     6: "a faixa do SARIMA no nivel 0,80; a cobertura e a fracao de dias de teste dentro da faixa, "
@@ -79,8 +79,7 @@ def _compara_mae(rel, entrega, ref, chave, rotulo):
     elif _perto(entrega[chave], ref[chave], TOL_MAE):
         rel.ok("%s = %s kg, como esperado" % (rotulo, _n(float(entrega[chave]))))
     else:
-        rel.erro("%s = %s kg, esperado %s kg (+-%s)"
-                 % (rotulo, _n(float(entrega.get(chave, 0))), _n(float(ref[chave])), _n(TOL_MAE)))
+        rel.erro("%s = %s kg: não confere" % (rotulo, _n(float(entrega.get(chave, 0)))))
 
 
 def _conferir_etapa(n):
@@ -88,7 +87,7 @@ def _conferir_etapa(n):
     entrega = ler_entrega(n)
     if entrega is None:
         rel.erro("a etapa %d ainda nao foi entregue (resultados/%02d.json nao existe)" % (n, n),
-                 "rode o notebook %s ate a celula que chama entregar(%d, ...)" % (notebook(n), n))
+                 "abra %s, preencha a célula «Sua vez» e rode o notebook até o fim" % notebook(n))
         return rel
     ref = referencia()[str(n)]
 
@@ -102,7 +101,7 @@ def _conferir_etapa(n):
     elif n == 2:
         for chave in ("n_cortes", "horizonte"):
             if entrega.get(chave) != ref[chave]:
-                rel.erro("%s = %s, esperado %s" % (chave, entrega.get(chave), ref[chave]))
+                rel.erro("%s = %s: não confere" % (chave, entrega.get(chave)))
             else:
                 rel.ok("%s = %s" % (chave, ref[chave]))
         if entrega.get("usa_futuro") is True:
@@ -115,8 +114,8 @@ def _conferir_etapa(n):
     elif n == 3:
         _compara_mae(rel, entrega, ref, "mae_sarima", "SARIMA")
         if entrega.get("order") != ref["order"] or entrega.get("seasonal_order") != ref["seasonal_order"]:
-            rel.erro("a configuracao do SARIMA nao e a do roteiro",
-                     "order=%s, seasonal_order=%s" % (ref["order"], ref["seasonal_order"]))
+            rel.erro("a configuracao do SARIMA nao e a que o notebook descreve",
+                     "releia a secao 3.1 e confira order e seasonal_order")
         sazonal = referencia()["1"]["mae_sazonal"]
         if "mae_sarima" in entrega and float(entrega["mae_sarima"]) < sazonal:
             rel.ok("o SARIMA (%s kg) ficou abaixo do baseline sazonal (%s kg)"
@@ -134,7 +133,7 @@ def _conferir_etapa(n):
     elif n == 6:
         for chave in ("nivel", "capacidade_kg", "caminhoes"):
             if entrega.get(chave) != ref[chave]:
-                rel.erro("%s = %s, esperado %s" % (chave, entrega.get(chave), ref[chave]))
+                rel.erro("%s = %s: não confere" % (chave, entrega.get(chave)))
             else:
                 rel.ok("%s = %s" % (chave, ref[chave]))
         if "cobertura" not in entrega:
@@ -148,8 +147,7 @@ def _conferir_etapa(n):
                 rel.erro("a faixa cobriu so %d%% dos dias, abaixo do nivel de %d%%"
                          % (round(cob * 100), round(float(ref["nivel"]) * 100)))
         else:
-            rel.erro("cobertura = %s, esperado %s (+-%s)"
-                     % (entrega["cobertura"], ref["cobertura"], TOL_COB))
+            rel.erro("cobertura = %s: não confere" % entrega["cobertura"])
 
     if rel.pend and n in PISTAS:
         rel.linhas.append("       %sconfira: %s%s" % (C, PISTAS[n], F))

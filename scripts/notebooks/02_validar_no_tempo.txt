@@ -6,33 +6,54 @@
 Em série temporal, **sortear** treino e teste é trapaça: você treinaria com o
 futuro para prever o passado. A validação certa **avança no tempo**.
 === code
+import pandas as pd
+
 from liga import serie, fazer_cortes, entregar, conferir
-from liga.modelos import HORIZONTE
 
 s = serie()
-cortes = fazer_cortes(s)
-len(cortes), HORIZONTE
+print("dias:", len(s), "| de", s.index.min().date(), "a", s.index.max().date())
 === md
 ## 2.1 Cada corte, uma janela que cresce
 
-A janela de treino **cresce** a cada corte (expanding window). O teste são
-sempre os 7 dias seguintes ao fim do treino — nunca antes.
+A janela de treino **cresce** a cada corte (expanding window). O teste são os dias
+seguintes ao fim do treino, nunca antes. Veja o mecanismo num exemplo menor: dois
+cortes, cada um prevendo 14 dias.
 === code
-for c in cortes:
+for c in fazer_cortes(s, n_cortes=2, horizonte=14):
     print("treino até %s  ->  prevê %s a %s" % (c["treino_fim"], c["teste_ini"], c["teste_fim"]))
+=== md
+## ✋ Sua vez (cerca de 10 minutos)
+
+A trilha prevê a **semana** que vem e mede o erro nas **últimas 8 semanas** da série.
+Monte a lista `cortes`, do corte mais antigo para o mais recente, com um dicionário
+por corte: `{"treino_fim": "AAAA-MM-DD", "teste_ini": "AAAA-MM-DD", "teste_fim": "AAAA-MM-DD"}`.
+
+Você pode usar a ferramenta `fazer_cortes` com os parâmetros certos ou fazer as
+contas com as datas de `s.index`.
+=== code
+# ✋ SUA VEZ: preencha a lista com um dicionário por corte.
+cortes = []
 === md
 ## 2.2 Nenhum corte usa o futuro
 
 A prova: o início do teste é sempre **depois** do fim do treino.
 === code
-usa_futuro = any(c["teste_ini"] <= c["treino_fim"] for c in cortes)
-print("algum corte usa o futuro?", usa_futuro)
+usa_futuro = None
+if cortes:
+    for c in cortes:
+        print("treino até %s  ->  prevê %s a %s" % (c["treino_fim"], c["teste_ini"], c["teste_fim"]))
+    usa_futuro = any(c["teste_ini"] <= c["treino_fim"] for c in cortes)
+    print("algum corte usa o futuro?", usa_futuro)
+else:
+    print("Falta a sua vez: monte os cortes na célula acima e rode de novo.")
 === code
-resumo = [{"treino_fim": c["treino_fim"], "teste_ini": c["teste_ini"], "teste_fim": c["teste_fim"]} for c in cortes]
-entregar(2, {"n_cortes": len(cortes), "horizonte": HORIZONTE, "usa_futuro": usa_futuro, "cortes": resumo})
+if cortes:
+    horizonte = (pd.Timestamp(cortes[0]["teste_fim"]) - pd.Timestamp(cortes[0]["teste_ini"])).days + 1
+    resumo = [{k: c[k] for k in ("treino_fim", "teste_ini", "teste_fim")} for c in cortes]
+    entregar(2, {"n_cortes": len(cortes), "horizonte": horizonte, "usa_futuro": usa_futuro, "cortes": resumo})
 conferir(2)
 === md
-## ✋ Sua vez
+## 💭 Para pensar
 
 - O que mudaria no erro medido se os cortes fossem sorteados em vez de no tempo?
 - Por que a janela de treino cresce, em vez de deslizar com tamanho fixo?

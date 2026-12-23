@@ -25,7 +25,7 @@ Antes de treinar qualquer modelo é preciso **olhar a série** e **montar a rég
 
 1. Abra o notebook `01_serie_e_regua.ipynb`.
 2. Rode a 1.1 e veja a sazonalidade semanal: segunda baixa, sexta alta.
-3. Rode a 1.2 (os cortes) e a 1.3 (os três baselines).
+3. Rode a 1.2 (os cortes) e complete a 1.3 (os três baselines, é a sua vez).
 4. Rode a 1.4: ela grava a sua entrega e confere.
 
 ## ✅ A prova
@@ -44,13 +44,16 @@ make conferir e=1
 ```
 
 O `make conferir e=1` lê a sua entrega (`resultados/01.json`), gravada pelo
-notebook, e compara com o número de referência. Sem rodar o notebook, não há entrega, e a
+notebook, e compara com o número de referência. Sem a célula «Sua vez» preenchida e o notebook rodado, não há entrega, e a
 prova reprova: é assim que nenhuma etapa passa só por subir o ambiente.
 
 ## ✋ Sua vez
 
-As perguntas abaixo não entram na conferência automática — a resposta é sua, para gravar no
-notebook (ou no seu caderno) e levar para a aula:
+Na seção 1.3, complete a função `prever`: ela recebe o treino e o número de dias e devolve as previsões dos três baselines (naive, sazonal e média móvel). São cerca de 15 minutos.
+
+O notebook roda inteiro mesmo sem isso, mas a etapa só passa com a célula **✋ Sua vez** preenchida.
+
+Para pensar (não entra na conferência, leve para a aula):
 
 - Qual baseline teve o menor erro? Por que faz sentido nesta série?
 - Dá para ver a sazonalidade semanal no gráfico a olho nu?
@@ -60,14 +63,14 @@ notebook (ou no seu caderno) e levar para a aula:
 | O que apareceu | O que fazer |
 |---|---|
 | `a série ainda não foi gerada` | Rode `make carregar` no terminal |
-| um MAE diferente do esperado | Confira que usou `regua(s, cortes)`, sem mexer nos cortes |
+| um MAE que não confere | Confira a função `prever`: cada lista tem `h` números e usa só o treino |
 
 🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=1` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ## ✅ Antes de seguir
 
 * [ ] `make conferir e=1` terminou com **✅ Etapa 1 concluída**
-* [ ] Respondi as perguntas de **Sua vez**
+* [ ] Preenchi a célula **Sua vez** e pensei nas perguntas
 
 ---
 

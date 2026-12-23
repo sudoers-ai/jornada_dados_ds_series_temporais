@@ -17,22 +17,41 @@ print("baseline sazonal a bater:", base, "kg")
 === md
 ## 3.1 Ajustar um SARIMA em cada corte
 
-`order=(1,1,1)` é a parte não sazonal (AR, diferença, MA). `seasonal_order=(1,0,1,7)`
-repete a ideia no período 7. O backtesting ajusta o modelo em cada corte e
-mede o erro nos 7 dias seguintes.
+O SARIMA tem duas partes, cada uma escrita como três números **(AR, diferença, MA)**:
+a não sazonal (`order`) e a sazonal (`seasonal_order`), que repete a ideia a cada
+período e por isso leva um quarto número, o **período**. O backtesting ajusta o modelo
+em cada corte e mede o erro nos 7 dias seguintes.
+
+## ✋ Sua vez (cerca de 10 minutos)
+
+Escreva a configuração:
+
+- parte não sazonal: um termo autorregressivo, uma diferença e um termo de média móvel;
+- parte sazonal: um termo autorregressivo, nenhuma diferença, um termo de média móvel,
+  com o período da sazonalidade desta série, em dias.
 === code
-resultado = backtest_sarima(s, cortes, order=(1, 1, 1), seasonal_order=(1, 0, 1, 7))
+# ✋ SUA VEZ: troque os dois None.
+order = None            # (AR, diferença, MA)
+seasonal_order = None   # (AR, diferença, MA, período)
+=== code
+resultado = None
+if order is not None and seasonal_order is not None:
+    resultado = backtest_sarima(s, cortes, order=order, seasonal_order=seasonal_order)
+else:
+    print("Falta a sua vez: escreva order e seasonal_order na célula acima e rode de novo.")
 resultado
 === md
 ## 3.2 Bateu a régua?
 === code
-print("SARIMA: %.1f kg  |  baseline sazonal: %.1f kg" % (resultado["mae_sarima"], base))
-print("o SARIMA ficou abaixo da régua?", resultado["mae_sarima"] < base)
+if resultado is not None:
+    print("SARIMA: %.1f kg  |  baseline sazonal: %.1f kg" % (resultado["mae_sarima"], base))
+    print("o SARIMA ficou abaixo da régua?", resultado["mae_sarima"] < base)
 === code
-entregar(3, resultado)
+if resultado is not None:
+    entregar(3, resultado)
 conferir(3)
 === md
-## ✋ Sua vez
+## 💭 Para pensar
 
 - Quanto o SARIMA ganhou do baseline sazonal? Vale a complexidade a mais?
-- O que o `7` dentro de `seasonal_order` representa nesta série?
+- O que o período da parte sazonal representa nesta série?

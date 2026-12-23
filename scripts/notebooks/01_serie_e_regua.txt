@@ -9,7 +9,7 @@ não bater a régua.
 === code
 import matplotlib.pyplot as plt
 
-from liga import serie, fazer_cortes, regua, entregar, conferir
+from liga import serie, fazer_cortes, mae, entregar, conferir
 
 s = serie()
 print("dias:", len(s), "| de", s.index.min().date(), "a", s.index.max().date())
@@ -43,18 +43,44 @@ cortes[0], cortes[-1]
 - **média móvel:** repete a média dos últimos 7 dias.
 
 O baseline a bater é o **sazonal**.
+
+## ✋ Sua vez (cerca de 15 minutos)
+
+Complete a função `prever`. Ela recebe o **treino** (a série até um dia) e `h`, o
+número de dias a prever, e devolve para cada baseline uma **lista com h previsões**.
 === code
-resultado = regua(s, cortes)
+# ✋ SUA VEZ: troque os três None. Use só o treino.
+def prever(treino, h):
+    return {"naive": None,         # repete o último dia observado
+            "sazonal": None,       # repete os últimos h dias (a semana anterior)
+            "media_movel": None}   # repete a média dos últimos 7 dias
+=== md
+A régua mede cada previsão nos mesmos cortes: junta os erros de todas as janelas e
+tira o erro absoluto médio (`mae`).
+=== code
+resultado = None
+if all(p is not None for p in prever(s.iloc[:-7], 7).values()):
+    reais, previstos = [], {"naive": [], "sazonal": [], "media_movel": []}
+    for c in cortes:
+        treino = s.iloc[:c["treino_fim_pos"]]
+        teste = s.iloc[c["teste_ini_pos"]:c["teste_fim_pos"]]
+        reais.extend(teste)
+        for nome, previsao in prever(treino, len(teste)).items():
+            previstos[nome].extend(previsao)
+    resultado = {"mae_" + nome: round(mae(reais, p), 2) for nome, p in previstos.items()}
+else:
+    print("Falta a sua vez: complete a função prever na célula acima e rode de novo.")
 resultado
 === md
 ## 1.4 A sua entrega
 
 `entregar` grava o resultado em `resultados/01.json`. A prova lê esse arquivo.
 === code
-entregar(1, resultado)
+if resultado is not None:
+    entregar(1, resultado)
 conferir(1)
 === md
-## ✋ Sua vez
+## 💭 Para pensar
 
 - Qual baseline teve o menor erro? Por que faz sentido na série da Liga?
 - Olhe o gráfico: dá para ver a sazonalidade semanal a olho nu?
