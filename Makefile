@@ -33,7 +33,7 @@ LIGA_CMD_CONFERIR   = $(NO_JUPYTER) bash tests/conferir_momento.sh
 include liga.mk
 
 .PHONY: guarda-apagar ajuda verificar subir carregar status derruba limpar logs consertar diagnostico \
-        jupyter conferir progresso gabarito recomecar notebooks testar-trilha testar-docs \
+        jupyter conferir progresso recomecar notebooks testar-trilha testar-docs \
         cenario dica cenarios testar-cenarios testar-sem-solucao testar-com-solucao
 
 ajuda:  ## mostra esta ajuda
@@ -104,11 +104,6 @@ progresso:   ## o seu placar: o que ja esta pronto na trilha
 	@bash scripts/esperar.sh
 	@$(PY) -m liga.progresso
 
-gabarito:    ## aplica a RESPOSTA de uma etapa (make gabarito e=3)
-	@test -n "$(e)" || (echo "uso: make gabarito e=<etapa de 1 a 6>" && exit 1)
-	@bash scripts/esperar.sh
-	@$(PY) -m liga.gabarito $(e)
-
 recomecar:   ## apaga a sua entrega de uma etapa, para refazer (make recomecar e=3)
 	@test -n "$(e)" || (echo "uso: make recomecar e=<etapa>" && exit 1)
 	@$(PY) -c "from liga.entrega import apagar; apagar($(e))"
@@ -160,7 +155,7 @@ testar-com-solucao: subir ## (prova privada) aplica SOLUCOES=<pasta>: solucoes a
 	@test -d "$(SOLUCOES)" || { echo "A pasta de soluções não existe: $(SOLUCOES)"; exit 1; }
 	@bash scripts/esperar.sh
 	@rm -rf saida/solucoes && mkdir -p saida && cp -r "$(SOLUCOES)" saida/solucoes
-	@$(MAKE) --no-print-directory testar-trilha
+	@bash scripts/trilha_privada.sh "$(SOLUCOES)" $(MAKE) --no-print-directory testar-trilha
 	@$(MAKE) --no-print-directory testar-cenarios s=saida/solucoes
 	@$(MAKE) --no-print-directory testar-docs
 	@rm -rf saida/solucoes

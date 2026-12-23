@@ -8,7 +8,8 @@ Confere se a documentacao e os notebooks estao coerentes. Roda sem Docker:
   2. todo make <alvo> citado existe, e todo e=N e uma etapa (1 a 6);
   3. todo arquivo pasta/arquivo citado em codigo no texto existe;
   4. os notebooks estao em dia com scripts/notebooks/ e SEM saida;
-  5. cada roteiro de etapa tem um 'make conferir e=N' e uma secao 'Sua vez'.
+  5. cada roteiro de etapa tem um 'make conferir e=N' e uma secao 'Sua vez';
+  6. nenhum arquivo, alvo do Makefile ou resposta de gabarito (fica so no privado).
 """
 import json
 import os
@@ -97,6 +98,23 @@ for i, d in enumerate(etapas, 1):
         erros.append("%s: falta 'make conferir e=%d'" % (roteiro, i))
     if "Sua vez" not in t:
         erros.append("%s: falta a secao 'Sua vez'" % roteiro)
+
+# gabarito: a resposta das etapas fica so no repositorio privado ------------
+for raiz, pastas, nomes in os.walk(RAIZ):
+    pastas[:] = [p for p in pastas if p not in (".git", "saida", "__pycache__", ".ipynb_checkpoints")]
+    for n in pastas + nomes:
+        if n.lower().startswith("gabarito"):
+            erros.append("%s: gabarito no repositorio publico (ele fica so no privado)"
+                         % os.path.relpath(os.path.join(raiz, n), RAIZ))
+for mk in ("Makefile", "liga.mk"):
+    if os.path.exists(os.path.join(RAIZ, mk)):
+        with open(os.path.join(RAIZ, mk), encoding="utf-8") as fh:
+            if re.search(r"^gabarito[a-zA-Z0-9_-]*:", fh.read(), re.M):
+                erros.append("%s: o alvo make gabarito voltou (o gabarito fica so no privado)" % mk)
+
+for resposta in ("liga/trilha_calc.py", "scripts/gerar_referencia.py"):
+    if os.path.exists(os.path.join(RAIZ, resposta)):
+        erros.append("%s: a resposta oficial voltou (fica so no privado)" % resposta)
 
 print("links: %d   comandos make: %d   etapas: %d" % (n_links, n_make, len(etapas)))
 for e in erros:

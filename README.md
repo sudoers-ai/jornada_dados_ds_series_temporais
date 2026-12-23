@@ -66,7 +66,6 @@ prova compara com o número certo.
 | `make status` | onde eu parei? o serviço e o resumo de cada etapa |
 | `make conferir e=N` | fiz certo? uma etapa, item por item |
 | `make progresso` | o placar: o que já está pronto |
-| `make gabarito e=N` | travou? aplica a resposta pronta da etapa |
 | `make recomecar e=N` | apaga a sua entrega de uma etapa, para refazer |
 
 Toda etapa tem uma seção **Sua vez**, com perguntas que a conferência não

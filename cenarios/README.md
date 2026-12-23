@@ -38,7 +38,7 @@ pede diagnóstico; o **Sênior** pede decisão com trade-off e número.
 ## As regras
 
 * **Nenhum atalho resolve.** O defeito está no script do chamado (`chamados/<c>.py`), que o
-  `make gabarito` e o `make carregar` não tocam.
+  `make carregar` não toca.
 * **Só vale com o chamado aberto:** sem o `make cenario`, o `make conferir c=` reprova.
 * **A última linha diz o que falta**, em português: é ela que a Jornada mostra.
 * **Não mexe na série.** O `make conferir` do chamado falha se `dados/serie_peso.csv` mudar.

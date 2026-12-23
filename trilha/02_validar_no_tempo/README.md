@@ -59,7 +59,8 @@ notebook (ou no seu caderno) e levar para a aula:
 |---|---|
 | `usa_futuro` deu verdadeiro | Algum corte começa o teste antes do fim do treino: use `fazer_cortes(serie)` |
 | os cortes não batem | Não altere `n_cortes` nem `horizonte`: são 8 e 7 |
-| Travei | `make gabarito e=2` aplica a resposta pronta |
+
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=2` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ## ✅ Antes de seguir
 

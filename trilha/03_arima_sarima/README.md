@@ -55,7 +55,8 @@ notebook (ou no seu caderno) e levar para a aula:
 |---|---|
 | o SARIMA não ficou abaixo do baseline | Confira o `seasonal_order=(1,0,1,7)`: sem o 7, ele perde a semana |
 | um MAE diferente | Use os `order` e `seasonal_order` do roteiro |
-| Travei | `make gabarito e=3` aplica a resposta pronta |
+
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=3` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ## ✅ Antes de seguir
 
