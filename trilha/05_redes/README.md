@@ -20,8 +20,8 @@ Esta etapa ainda não tem uma aula dedicada no canal. O roteiro é suficiente.
 ## ▶️ Passo a passo
 
 1. Abra o notebook `05_redes.ipynb`.
-2. Rode a 5.1: a rede com escala (`StandardScaler`) e semente fixa.
-3. Rode a 5.2 e compare as três famílias na mesma régua.
+2. Leia a 5.1: a rede com escala (`StandardScaler`) e semente fixa.
+3. Meça a rede nos mesmos cortes (é a sua vez) e compare as três famílias na 5.2.
 4. Rode a célula de entrega e confira.
 
 ## ✅ A prova
@@ -38,13 +38,16 @@ make conferir e=5
 ```
 
 O `make conferir e=5` lê a sua entrega (`resultados/05.json`), gravada pelo
-notebook, e compara com o número de referência. Sem rodar o notebook, não há entrega, e a
-prova reprova: é assim que nenhuma etapa passa só por subir o ambiente.
+notebook, e compara com o número de referência. Sem a célula «Sua vez» preenchida e o notebook rodado, não há entrega, e a
+prova reprova: é assim que nenhuma etapa passa só por subir o ambiente. Quem já tinha concluído a etapa antes continua com ela concluída.
 
 ## ✋ Sua vez
 
-As perguntas abaixo não entram na conferência automática — a resposta é sua, para gravar no
-notebook (ou no seu caderno) e levar para a aula:
+Depois da seção 5.1, meça a rede (`modelo_rede`) nos mesmos atributos e cortes do boosting e guarde em `resultado`. São cerca de 5 minutos.
+
+O notebook roda inteiro mesmo sem isso, mas a etapa só passa com a célula **✋ Sua vez** preenchida. Quem já tinha concluído a etapa antes continua com ela concluída.
+
+Para pensar (não entra na conferência, leve para a aula):
 
 - A rede ganhou do boosting? E do baseline? O que isso diz sobre o tamanho dos dados?
 - Por que fixar a semente e a escala importa para a comparação ser justa?
@@ -60,7 +63,7 @@ notebook (ou no seu caderno) e levar para a aula:
 ## ✅ Antes de seguir
 
 * [ ] `make conferir e=5` terminou com **✅ Etapa 5 concluída**
-* [ ] Respondi as perguntas de **Sua vez**
+* [ ] Preenchi a célula **Sua vez** e pensei nas perguntas
 
 ---
 

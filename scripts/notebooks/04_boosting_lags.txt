@@ -7,30 +7,49 @@ Outra família: **árvores com boosting**. Elas não entendem "tempo" sozinhas �
 a gente dá o tempo de comer, em forma de **atributos**: defasagens (lags),
 média móvel defasada e calendário (dia da semana, mês). Mesmos cortes da etapa 2.
 === code
+import numbers
+
 from liga import serie, fazer_cortes, regua, entregar, conferir
 from liga.modelos import backtest_ml, modelo_boosting, atributos
 
 s = serie()
 cortes = fazer_cortes(s)
-atributos(s).head(3)
+atributos(s, lags=(7,)).head(3)
 === md
 ## 4.1 Os atributos só olham para trás
 
-Todos os atributos usam **7 dias ou mais** de defasagem. Assim a semana inteira
-é prevista de uma vez, sem realimentar a previsão — e sem vazamento.
+A tabela acima mostra um exemplo com uma defasagem só. Todos os atributos usam
+**7 dias ou mais** de distância. Assim a semana inteira é prevista de uma vez, sem
+realimentar a previsão, e sem vazamento.
+
+## ✋ Sua vez (cerca de 10 minutos)
+
+1. Escolha **três defasagens**: o mesmo dia da semana uma, duas e três semanas atrás.
+   Escreva em `lags`, em dias.
+2. Meça o boosting nos mesmos cortes, com as suas defasagens:
+   `backtest_ml(modelo_boosting, s, cortes, lags=lags)`. Guarde em `resultado`.
 === code
-resultado = backtest_ml(modelo_boosting, s, cortes)
-resultado
+# ✋ SUA VEZ: troque os dois None.
+lags = None          # três defasagens, em dias
+resultado = None     # o backtesting do boosting com as suas defasagens
 === md
 ## 4.2 Na mesma régua
 === code
-base = regua(s, cortes)["mae_sazonal"]
-print("boosting: %.1f kg  |  baseline sazonal: %.1f kg" % (resultado["mae"], base))
+if isinstance(resultado, numbers.Real):   # vale o número ou o retorno inteiro do backtest
+    resultado = {"mae": float(resultado)}
+if resultado is not None:
+    base = regua(s, cortes)["mae_sazonal"]
+    print("boosting: %.1f kg  |  baseline sazonal: %.1f kg" % (resultado["mae"], base))
+else:
+    print("Falta a sua vez: escolha as defasagens e meça o boosting na célula acima.")
 === code
-entregar(4, {"mae_boosting": resultado["mae"]})
+if resultado is not None and lags is not None:
+    entregar(4, {"mae_boosting": resultado["mae"], "lags": sorted(int(d) for d in lags)})
+elif resultado is not None:
+    print("Falta a sua vez: escreva as três defasagens em lags e rode de novo.")
 conferir(4)
 === md
-## ✋ Sua vez
+## 💭 Para pensar
 
 - Qual atributo você acha que mais ajuda: o lag de 7 ou o dia da semana?
 - Por que todos os lags são de 7 dias ou mais, e não de 1 dia?

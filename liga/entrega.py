@@ -18,12 +18,25 @@ def _caminho(etapa):
     return os.path.join(PASTA, "%02d.json" % int(etapa))
 
 
+def _para_json(o):
+    """Os tipos do numpy (numero, True/False, lista) viram os tipos comuns do Python."""
+    if hasattr(o, "tolist"):
+        return o.tolist()
+    raise TypeError(type(o).__name__)
+
+
 def entregar(etapa, dados):
     """Grava a sua entrega da etapa (um dicionario com os numeros que voce achou)."""
+    try:       # o texto inteiro antes: ou grava tudo, ou a entrega anterior fica como estava
+        texto = json.dumps(dados, ensure_ascii=False, indent=2, sort_keys=True, default=_para_json) + "\n"
+    except (TypeError, ValueError):
+        print("Nada gravado: a entrega aceita so numeros, textos, True/False e listas. "
+              "O que voce ja tinha entregado continua valendo.")
+        return None
     os.makedirs(PASTA, exist_ok=True)
-    with open(_caminho(etapa), "w", encoding="utf-8") as fh:
-        json.dump(dados, fh, ensure_ascii=False, indent=2, sort_keys=True)
-        fh.write("\n")
+    with open(_caminho(etapa) + ".novo", "w", encoding="utf-8") as fh:
+        fh.write(texto)
+    os.replace(_caminho(etapa) + ".novo", _caminho(etapa))
     print("%s✅%s entrega da etapa %d gravada em resultados/%02d.json" % (V, F, int(etapa), int(etapa)))
     for k, v in sorted(dados.items()):
         print("   %s%s%s = %s" % (C, k, F, v))

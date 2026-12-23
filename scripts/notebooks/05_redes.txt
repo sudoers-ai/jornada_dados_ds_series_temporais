@@ -7,6 +7,8 @@ A terceira família: uma **rede neural simples** (MLP) sobre os mesmos
 atributos. A regra do jogo: ela **entra na mesma tabela de comparação**, com
 os mesmos cortes — mesmo que não seja a melhor. Comparar é o que vale.
 === code
+import numbers
+
 from liga import serie, fazer_cortes, regua, entregar, conferir
 from liga.modelos import backtest_ml, modelo_rede, modelo_boosting
 
@@ -17,22 +19,34 @@ cortes = fazer_cortes(s)
 
 A MLP precisa de atributos na mesma escala (`StandardScaler`) e de uma
 semente fixa, para dar o mesmo número em qualquer máquina.
+=== md
+## ✋ Sua vez (cerca de 5 minutos)
+
+A função `modelo_rede` já monta a MLP com a escala e a semente (veja em
+`liga/modelos.py`). Coloque a rede na comparação: meça o erro dela **com os mesmos
+atributos e os mesmos cortes** do boosting e guarde em `resultado`.
 === code
-resultado = backtest_ml(modelo_rede, s, cortes)
-resultado
+# ✋ SUA VEZ: troque o None pelo backtesting da rede.
+resultado = None
 === md
 ## 5.2 A tabela das três famílias
 === code
+if isinstance(resultado, numbers.Real):   # vale o número ou o retorno inteiro do backtest
+    resultado = {"mae": float(resultado)}
 base = regua(s, cortes)["mae_sazonal"]
 boosting = backtest_ml(modelo_boosting, s, cortes)["mae"]
 print("sazonal:  %.1f kg" % base)
 print("boosting: %.1f kg" % boosting)
-print("rede:     %.1f kg" % resultado["mae"])
+if resultado is not None:
+    print("rede:     %.1f kg" % resultado["mae"])
+else:
+    print("rede:     falta a sua vez (célula acima)")
 === code
-entregar(5, {"mae_rede": resultado["mae"]})
+if resultado is not None:
+    entregar(5, {"mae_rede": resultado["mae"]})
 conferir(5)
 === md
-## ✋ Sua vez
+## 💭 Para pensar
 
 - A rede ganhou do boosting? E do baseline? O que isso diz sobre o tamanho dos dados?
 - Por que fixar a semente e a escala importa para a comparação ser justa?

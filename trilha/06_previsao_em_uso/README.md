@@ -21,7 +21,7 @@ Esta etapa ainda não tem uma aula dedicada no canal. O roteiro é suficiente.
 
 1. Abra o notebook `06_previsao_em_uso.ipynb`.
 2. Rode a 6.1: a faixa de 80% e a cobertura medida no backtesting.
-3. Rode a 6.2: a frota da semana, pelo limite superior.
+3. Na 6.2, calcule a frota da semana pelo limite superior (é a sua vez).
 4. Rode a célula de entrega e confira.
 
 ## ✅ A prova
@@ -40,13 +40,16 @@ make conferir e=6
 ```
 
 O `make conferir e=6` lê a sua entrega (`resultados/06.json`), gravada pelo
-notebook, e compara com o número de referência. Sem rodar o notebook, não há entrega, e a
-prova reprova: é assim que nenhuma etapa passa só por subir o ambiente.
+notebook, e compara com o número de referência. Sem a célula «Sua vez» preenchida e o notebook rodado, não há entrega, e a
+prova reprova: é assim que nenhuma etapa passa só por subir o ambiente. Quem já tinha concluído a etapa antes continua com ela concluída.
 
 ## ✋ Sua vez
 
-As perguntas abaixo não entram na conferência automática — a resposta é sua, para gravar no
-notebook (ou no seu caderno) e levar para a aula:
+Na seção 6.2, calcule quantos caminhões de 1200 kg a semana que vem pede e guarde em `caminhoes`. São cerca de 5 minutos.
+
+O notebook roda inteiro mesmo sem isso, mas a etapa só passa com a célula **✋ Sua vez** preenchida. Quem já tinha concluído a etapa antes continua com ela concluída.
+
+Para pensar (não entra na conferência, leve para a aula):
 
 - Se a Liga aceitar faltar caminhão em 1 dia a cada 5, que nível de faixa usar?
 - Dimensionar a frota pelo limite superior custa caminhão ocioso. Quando vale a pena?
@@ -56,14 +59,14 @@ notebook (ou no seu caderno) e levar para a aula:
 | O que apareceu | O que fazer |
 |---|---|
 | a cobertura ficou baixa | A faixa está otimista: confira o `nivel=0.80` e o `seasonal_order` |
-| `caminhoes` diferente | Use `capacidade_kg=1200` e o limite superior da semana seguinte |
+| `caminhoes` não confere | Use a soma dos limites superiores e caminhões de 1200 kg, sem dividir caminhão |
 
 🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=6` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ## ✅ Antes de seguir
 
 * [ ] `make conferir e=6` terminou com **✅ Etapa 6 concluída**
-* [ ] Respondi as perguntas de **Sua vez**
+* [ ] Preenchi a célula **Sua vez** e pensei nas perguntas
 
 ---
 
