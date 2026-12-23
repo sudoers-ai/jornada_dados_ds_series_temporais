@@ -7,6 +7,8 @@ Outra família: **árvores com boosting**. Elas não entendem "tempo" sozinhas �
 a gente dá o tempo de comer, em forma de **atributos**: defasagens (lags),
 média móvel defasada e calendário (dia da semana, mês). Mesmos cortes da etapa 2.
 === code
+import numbers
+
 from liga import serie, fazer_cortes, regua, entregar, conferir
 from liga.modelos import backtest_ml, modelo_boosting, atributos
 
@@ -33,14 +35,18 @@ resultado = None     # o backtesting do boosting com as suas defasagens
 === md
 ## 4.2 Na mesma régua
 === code
+if isinstance(resultado, numbers.Real):   # vale o número ou o retorno inteiro do backtest
+    resultado = {"mae": float(resultado)}
 if resultado is not None:
     base = regua(s, cortes)["mae_sazonal"]
     print("boosting: %.1f kg  |  baseline sazonal: %.1f kg" % (resultado["mae"], base))
 else:
     print("Falta a sua vez: escolha as defasagens e meça o boosting na célula acima.")
 === code
-if resultado is not None:
-    entregar(4, {"mae_boosting": resultado["mae"]})
+if resultado is not None and lags is not None:
+    entregar(4, {"mae_boosting": resultado["mae"], "lags": sorted(int(d) for d in lags)})
+elif resultado is not None:
+    print("Falta a sua vez: escreva as três defasagens em lags e rode de novo.")
 conferir(4)
 === md
 ## 💭 Para pensar

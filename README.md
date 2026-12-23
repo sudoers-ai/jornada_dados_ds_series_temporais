@@ -69,7 +69,7 @@ prova compara com o número certo.
 | `make recomecar e=N` | apaga a sua entrega de uma etapa, para refazer |
 
 Toda etapa tem uma célula **✋ Sua vez** no notebook: é a parte que você escreve,
-e sem ela a etapa não passa. O roteiro traz também perguntas para pensar, que a
+e sem ela a etapa não passa (quem já tinha concluído a etapa antes continua com ela concluída). O roteiro traz também perguntas para pensar, que a
 conferência não corrige: a resposta é sua, para gravar e levar à aula.
 
 ## Os chamados do dia a dia

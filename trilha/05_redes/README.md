@@ -39,13 +39,13 @@ make conferir e=5
 
 O `make conferir e=5` lê a sua entrega (`resultados/05.json`), gravada pelo
 notebook, e compara com o número de referência. Sem a célula «Sua vez» preenchida e o notebook rodado, não há entrega, e a
-prova reprova: é assim que nenhuma etapa passa só por subir o ambiente.
+prova reprova: é assim que nenhuma etapa passa só por subir o ambiente. Quem já tinha concluído a etapa antes continua com ela concluída.
 
 ## ✋ Sua vez
 
 Depois da seção 5.1, meça a rede (`modelo_rede`) nos mesmos atributos e cortes do boosting e guarde em `resultado`. São cerca de 5 minutos.
 
-O notebook roda inteiro mesmo sem isso, mas a etapa só passa com a célula **✋ Sua vez** preenchida.
+O notebook roda inteiro mesmo sem isso, mas a etapa só passa com a célula **✋ Sua vez** preenchida. Quem já tinha concluído a etapa antes continua com ela concluída.
 
 Para pensar (não entra na conferência, leve para a aula):
 

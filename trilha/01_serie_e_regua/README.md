@@ -45,13 +45,13 @@ make conferir e=1
 
 O `make conferir e=1` lê a sua entrega (`resultados/01.json`), gravada pelo
 notebook, e compara com o número de referência. Sem a célula «Sua vez» preenchida e o notebook rodado, não há entrega, e a
-prova reprova: é assim que nenhuma etapa passa só por subir o ambiente.
+prova reprova: é assim que nenhuma etapa passa só por subir o ambiente. Quem já tinha concluído a etapa antes continua com ela concluída.
 
 ## ✋ Sua vez
 
 Na seção 1.3, complete a função `prever`: ela recebe o treino e o número de dias e devolve as previsões dos três baselines (naive, sazonal e média móvel). São cerca de 15 minutos.
 
-O notebook roda inteiro mesmo sem isso, mas a etapa só passa com a célula **✋ Sua vez** preenchida.
+O notebook roda inteiro mesmo sem isso, mas a etapa só passa com a célula **✋ Sua vez** preenchida. Quem já tinha concluído a etapa antes continua com ela concluída.
 
 Para pensar (não entra na conferência, leve para a aula):
 

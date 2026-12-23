@@ -17,7 +17,9 @@ cortes = fazer_cortes(s)
 No nível de **80%**, a faixa do SARIMA deve conter cerca de 80% dos dias reais
 do teste (a **cobertura**). Se cobrir muito menos, a faixa está otimista demais.
 === code
-faixa = tabela_frota([0.80], s, cortes, capacidade_kg=1200)[0.80]
+linha = tabela_frota([0.80], s, cortes, capacidade_kg=1200)[0.80]
+faixa = {"cobertura": linha["cobertura"], "soma_alto": linha["soma_alto"]}   # a frota é com você
+del linha
 print("cobertura: %.0f%% (prometido 80%%)" % (faixa["cobertura"] * 100))
 print("semana que vem, soma dos limites superiores: %.0f kg" % faixa["soma_alto"])
 === md

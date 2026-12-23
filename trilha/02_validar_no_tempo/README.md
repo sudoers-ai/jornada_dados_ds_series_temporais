@@ -23,7 +23,7 @@ Em série temporal, **sortear** treino e teste é trapaça: você treinaria com 
 ## ▶️ Passo a passo
 
 1. Abra o notebook `02_validar_no_tempo.ipynb`.
-2. Rode a 2.1, entenda o exemplo e monte os seus cortes (é a sua vez).
+2. Rode a 2.1, entenda o exemplo, monte os seus cortes e responda os dias de treino (é a sua vez).
 3. Rode a 2.2: confira que nenhum corte usa o futuro.
 4. Rode a célula de entrega e confira.
 
@@ -37,19 +37,20 @@ make conferir e=2
   ✅ n_cortes = 8
   ✅ horizonte = 7
   ✅ os 8 cortes avancam no tempo e nenhum usa o futuro
+  ✅ a janela de treino cresce como deve, do primeiro ao ultimo corte
 
 ✅ Etapa 2 concluida!
 ```
 
 O `make conferir e=2` lê a sua entrega (`resultados/02.json`), gravada pelo
 notebook, e compara com o número de referência. Sem a célula «Sua vez» preenchida e o notebook rodado, não há entrega, e a
-prova reprova: é assim que nenhuma etapa passa só por subir o ambiente.
+prova reprova: é assim que nenhuma etapa passa só por subir o ambiente. Quem já tinha concluído a etapa antes continua com ela concluída.
 
 ## ✋ Sua vez
 
-Na seção 2.1, monte a lista `cortes`: as últimas 8 semanas da série, cada corte treinando até um dia e prevendo os 7 seguintes. São cerca de 10 minutos.
+Na seção 2.1, monte a lista `cortes`: as últimas 8 semanas da série, cada corte treinando até um dia e prevendo os 7 seguintes. Guarde também em `dias_de_treino` quantos dias de história o primeiro e o último corte usam para treinar. São cerca de 10 minutos.
 
-O notebook roda inteiro mesmo sem isso, mas a etapa só passa com a célula **✋ Sua vez** preenchida.
+O notebook roda inteiro mesmo sem isso, mas a etapa só passa com a célula **✋ Sua vez** preenchida. Quem já tinha concluído a etapa antes continua com ela concluída.
 
 Para pensar (não entra na conferência, leve para a aula):
 
@@ -62,6 +63,7 @@ Para pensar (não entra na conferência, leve para a aula):
 |---|---|
 | `usa_futuro` deu verdadeiro | Algum corte começa o teste antes do fim do treino |
 | os cortes não batem | São as últimas 8 semanas, 7 dias por corte, do mais antigo para o mais recente |
+| `dias_de_treino` não confere | Conte do primeiro dia da série até o fim do treino, com os dois, no primeiro e no último corte |
 
 🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=2` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 

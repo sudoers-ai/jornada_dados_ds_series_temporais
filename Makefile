@@ -146,11 +146,15 @@ guarda-apagar:
 
 testar-sem-solucao: guarda-apagar subir ## (prova publica) etapas e chamados reprovam sem solucao + docs
 	@bash scripts/esperar.sh
+	@$(PY) tests/testar_conferencia.py
 	@$(PY) tests/testar_sem_solucao.py
 	@$(MAKE) --no-print-directory testar-cenarios
 	@$(MAKE) --no-print-directory testar-docs
 
-testar-com-solucao: subir ## (prova privada) aplica SOLUCOES=<pasta>: solucoes aprovam, erradas reprovam
+tem-solucao:
+	@test -f "$(SOLUCOES)/trilha/liga/gabarito.py" || { echo "Falta a solução da trilha: SOLUCOES/trilha/liga/gabarito.py (make testar-com-solucao SOLUCOES=<pasta>)"; exit 1; }
+
+testar-com-solucao: tem-solucao subir ## (prova privada) aplica SOLUCOES=<pasta>: solucoes aprovam, erradas reprovam
 	@test -n "$(SOLUCOES)" || { echo "uso: make testar-com-solucao SOLUCOES=<pasta>"; exit 1; }
 	@test -d "$(SOLUCOES)" || { echo "A pasta de soluções não existe: $(SOLUCOES)"; exit 1; }
 	@bash scripts/esperar.sh

@@ -22,6 +22,7 @@ from liga.etapas import ETAPAS, notebook, pasta
 from liga.nucleo import A, C, F, N, R, RAIZ, V
 
 TOL_MAE = 1.0      # kg
+TOL_SARIMA = 3.0   # kg: o ajuste do SARIMA nao converge igual em toda maquina
 TOL_COB = 0.03     # cobertura
 _REF = None
 
@@ -73,10 +74,10 @@ def _perto(a, b, tol):
         return False
 
 
-def _compara_mae(rel, entrega, ref, chave, rotulo):
+def _compara_mae(rel, entrega, ref, chave, rotulo, tol=TOL_MAE):
     if chave not in entrega:
         rel.erro("falta %s na entrega" % chave)
-    elif _perto(entrega[chave], ref[chave], TOL_MAE):
+    elif _perto(entrega[chave], ref[chave], tol):
         rel.ok("%s = %s kg, como esperado" % (rotulo, _n(float(entrega[chave]))))
     else:
         rel.erro("%s = %s kg: não confere" % (rotulo, _n(float(entrega.get(chave, 0)))))
@@ -111,8 +112,15 @@ def _conferir_etapa(n):
                      "cada corte treina ate um dia e preve os 7 seguintes, a janela crescendo no tempo")
         elif entrega.get("usa_futuro") is False:
             rel.ok("os %d cortes avancam no tempo e nenhum usa o futuro" % ref["n_cortes"])
+        # "dias_de_treino" so e gravado a partir desta versao: quem ja concluiu continua concluido
+        if "dias_de_treino" in entrega:
+            if entrega["dias_de_treino"] == ref["dias_de_treino"]:
+                rel.ok("a janela de treino cresce como deve, do primeiro ao ultimo corte")
+            else:
+                rel.erro("dias_de_treino = %s: não confere" % entrega["dias_de_treino"],
+                         "conte do primeiro dia da serie ate o fim do treino, com os dois; primeiro e ultimo corte")
     elif n == 3:
-        _compara_mae(rel, entrega, ref, "mae_sarima", "SARIMA")
+        _compara_mae(rel, entrega, ref, "mae_sarima", "SARIMA", TOL_SARIMA)
         if entrega.get("order") != ref["order"] or entrega.get("seasonal_order") != ref["seasonal_order"]:
             rel.erro("a configuracao do SARIMA nao e a que o notebook descreve",
                      "releia a secao 3.1 e confira order e seasonal_order")
@@ -125,6 +133,11 @@ def _conferir_etapa(n):
                      % _n(float(sazonal)))
     elif n == 4:
         _compara_mae(rel, entrega, ref, "mae_boosting", "boosting")
+        if "lags" in entrega:    # gravado so a partir desta versao
+            if isinstance(entrega["lags"], list) and sorted(map(str, entrega["lags"])) == sorted(map(str, ref["lags"])):
+                rel.ok("as tres defasagens sao as que o notebook descreve")
+            else:
+                rel.erro("as defasagens %s nao sao as que o notebook descreve" % entrega["lags"])
     elif n == 5:
         _compara_mae(rel, entrega, ref, "mae_rede", "rede")
         if not rel.pend:

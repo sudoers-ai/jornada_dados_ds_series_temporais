@@ -53,7 +53,7 @@ def atributos(s, lags=LAGS, janela=JANELA):
     inteira (horizonte 7) pode ser prevista de uma vez, sem olhar o futuro.
     """
     df = pd.DataFrame({"peso_kg": s})
-    for k in lags:
+    for k in sorted(lags):       # a ordem em que voce escreve as defasagens nao muda o resultado
         df["lag_%d" % k] = s.shift(k)
     df["media_7_def"] = s.shift(HORIZONTE).rolling(janela).mean()
     df["dia_semana"] = s.index.dayofweek
