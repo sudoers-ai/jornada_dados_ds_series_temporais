@@ -130,6 +130,7 @@ testar-trilha: ## (manutencao) roda os notebooks com a «Sua vez» preenchida e 
 testar-docs: ## (manutencao) confere links, comandos make, numeros dos roteiros e a familia
 	@python3 tests/conferir_docs.py
 	@python3 checar_familia.py .
+	@python3 tests/test_recusa.py
 	@$(MAKE) --no-print-directory conferir-videos
 
 testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA testa tambem as solucoes
